@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>รวพ. — โครงสร้างและบทบาทหน้าที่</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1426;--panel:#111D33;--panel2:#16233E;--grid:#22314F;--text:#E8EDF6;
+--muted:#8FA3C4;--gold:#F0B429;--teal:#2DD4BF;--purple:#B784F5;--blue:#5B8DEF;--red:#EF5350}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--navy);color:var(--text);font-family:'IBM Plex Sans Thai',sans-serif;padding:32px 3vw 60px}
+.kicker{color:var(--gold);letter-spacing:.18em;font-size:.72rem;font-weight:700;font-family:'Chakra Petch'}
+h1{font-size:clamp(1.25rem,2.6vw,1.9rem);margin:.4rem 0 .25rem}
+.sub{color:var(--muted);font-size:.9rem;max-width:980px;line-height:1.65}
+.hint{color:var(--teal);font-size:.82rem;margin-top:8px}
+.chart{margin-top:26px}
+.row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:0}
+.node{background:var(--panel);border:1.5px solid var(--grid);border-radius:12px;padding:12px 18px;
+ cursor:pointer;text-align:center;transition:.18s;min-width:150px;position:relative}
+.node:hover{transform:translateY(-2px);border-color:var(--gold)}
+.node.active{outline:2px solid var(--gold)}
+.node .nm{font-weight:700;font-size:.95rem}
+.node .tp{font-size:.68rem;color:var(--muted);margin-top:2px}
+.node.lv1{background:linear-gradient(140deg,#2A2210,#1B1A0E);border-color:var(--gold)}
+.node.lv1 .nm{color:var(--gold)}
+.node.dir{border-color:var(--blue)}.node.dir .nm{color:var(--blue)}
+.node.aud{border-color:#94A3B8}
+.vline{width:2px;height:22px;background:var(--grid);margin:0 auto}
+.hwrap{position:relative;padding-top:22px}
+.hwrap::before{content:"";position:absolute;top:0;left:10%;right:10%;height:2px;background:var(--grid)}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:0}
+.ucol{display:flex;flex-direction:column;gap:8px}
+.ucol .vline{height:14px}
+.unode{border-radius:12px;padding:12px 14px;cursor:pointer;text-align:center;border:1.5px solid;transition:.18s}
+.unode:hover{transform:translateY(-2px)}
+.unode .nm{font-weight:700;font-size:.85rem;line-height:1.45}
+.small{background:var(--panel2);border:1px solid var(--grid);border-radius:10px;padding:8px 12px;
+ text-align:center;font-size:.78rem;cursor:pointer;color:var(--muted)}
+.small:hover{border-color:var(--gold);color:var(--text)}
+#detail{position:sticky;bottom:16px;margin-top:30px;background:linear-gradient(160deg,var(--panel),var(--panel2));
+ border:1px solid var(--gold);border-radius:16px;padding:22px 26px;display:none;box-shadow:0 10px 40px #0009}
+#detail.show{display:block;animation:f .25s}
+@keyframes f{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+#detail h3{font-size:1.1rem;margin-bottom:2px}
+#detail .tp{color:var(--muted);font-size:.78rem;margin-bottom:12px}
+#detail ul{list-style:none}
+#detail li{font-size:.88rem;line-height:1.8;padding-left:20px;position:relative;margin-bottom:6px}
+#detail li::before{content:"▸";position:absolute;left:0;color:var(--gold);font-weight:700}
+#detail .close{position:absolute;top:14px;right:18px;cursor:pointer;color:var(--muted);font-size:1.1rem}
+.panelx{background:var(--panel);border:1px solid var(--grid);border-radius:16px;padding:24px 26px;margin-top:26px}
+.panelx h2{font-size:1.05rem;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--grid);text-align:center}
+th{color:var(--gold);font-size:.72rem}
+td:first-child,th:first-child{text-align:left}
+.foot{color:var(--muted);font-size:.75rem;margin-top:30px;border-top:1px solid var(--grid);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="kicker">รวพ. · ORGANIZATION STRUCTURE & ROLES</div>
+<h1>โครงสร้างและบทบาทหน้าที่ — สำนักงานเร่งรัดการวิจัยและนวัตกรรมฯ (องค์การมหาชน)</h1>
+<div class="sub">สำนักงานเร่งรัดการวิจัยและนวัตกรรมเพื่อเพิ่มความสามารถการแข่งขันและการพัฒนาพื้นที่ (องค์การมหาชน)</div>
+<div class="hint">💡 คลิกที่กล่องใด ๆ ในผังเพื่อดูบทบาทหน้าที่โดยละเอียด</div>
+
+<div class="chart">
+ <div class="row">
+  <div class="node lv1" data-k="board"><div class="nm">คณะกรรมการ รวพ.</div><div class="tp">กำกับดูแลสูงสุด</div></div>
+  <div class="node lv1 aud" data-k="audit_committee"><div class="nm" style="color:#C9D4E8">คณะกรรมการตรวจสอบ</div><div class="tp">กำกับอิสระ</div></div>
+ </div>
+ <div class="vline"></div>
+ <div class="row">
+  <div class="node dir" data-k="director"><div class="nm">ผู้อำนวยการสำนักงาน</div><div class="tp">บริหารสูงสุด</div></div>
+  <div class="node aud" data-k="internal_audit"><div class="nm">ฝ่ายตรวจสอบภายใน</div><div class="tp">ขึ้นตรง คกก.ตรวจสอบ</div></div>
+ </div>
+ <div class="vline"></div>
+ <div class="hwrap">
+ <div class="units" id="units"></div>
+ </div>
+</div>
+
+<div id="detail"><span class="close" onclick="hideD()">✕</span>
+ <h3 id="dt"></h3><div class="tp" id="dp"></div><ul id="dl"></ul>
+</div>
+
+<div class="panelx">
+ <h2>📋 RACI — การตัดสินใจสำคัญ</h2>
+ <table id="raci"></table>
+</div>
+
+<div class="foot">จัดทำ 11 ก.ค. 2026 · อ้างอิงผังโครงสร้างองค์กรและสไลด์ภารกิจหน่วยบริหารจัดการทุน รวพ.</div>
+
+<script>
+const NODES={
+ board:{n:"คณะกรรมการ รวพ.",t:"กำกับดูแลสูงสุด",r:["กำหนดนโยบาย ยุทธศาสตร์ และทิศทางองค์กร","อนุมัติแผนปฏิบัติการ งบประมาณ และกรอบพอร์ตทุนประจำปี","กำกับดูแลผลการดำเนินงานและธรรมาภิบาลของสำนักงาน","แต่งตั้งและประเมินผู้อำนวยการสำนักงาน"]},
+ audit_committee:{n:"คณะกรรมการตรวจสอบ",t:"กำกับอิสระ · เชื่อมกับคณะกรรมการ รวพ.",r:["กำกับความถูกต้องของรายงานการเงินและการควบคุมภายใน","กำกับงานตรวจสอบภายในให้เป็นอิสระ","สอบทานการบริหารความเสี่ยงและการปฏิบัติตามกฎหมาย"]},
+ director:{n:"ผู้อำนวยการสำนักงาน",t:"บริหารสูงสุด · รายงานคณะกรรมการ รวพ.",r:["บริหารกิจการสำนักงานให้เป็นไปตามนโยบายคณะกรรมการ","แปลงยุทธศาสตร์สู่แผนปฏิบัติการและพอร์ตทุน","กำกับผลสัมฤทธิ์ KPI องค์กรและรายงานต่อคณะกรรมการ","เป็นผู้บังคับบัญชาสูงสุดของเจ้าหน้าที่และลูกจ้าง"]},
+ internal_audit:{n:"ฝ่ายตรวจสอบภายใน",t:"รายงานตรงคณะกรรมการตรวจสอบ",r:["ตรวจสอบภายในตามแผนที่คณะกรรมการตรวจสอบเห็นชอบ","ประเมินความเพียงพอของการควบคุมภายในและการบริหารความเสี่ยง","รายงานตรงต่อคณะกรรมการตรวจสอบ (สายประสานงานกับ ผอ.)"]},
+ deputy:{n:"รองผู้อำนวยการ",t:"สายบริหารสนับสนุน",r:["กำกับดูแลสายงานสนับสนุน (สำนักงานอำนวยการ)","ปฏิบัติหน้าที่แทนผู้อำนวยการตามที่ได้รับมอบหมาย","ประสานข้ามหน่วยบริหารทุนให้เป็น No Silos"]},
+ admin:{n:"สำนักงานอำนวยการ",t:"Shared Services",r:["การเงิน บัญชี และงบประมาณ","พัสดุและจัดซื้อจัดจ้าง","ทรัพยากรบุคคลและพัฒนาองค์กร","นิติกรรมสัญญาและกฎหมาย","สื่อสารองค์กรและงานเลขานุการคณะกรรมการ"]},
+ sub:{n:"คณะอนุกรรมการประจำหน่วย",t:"กลไกกำกับระดับหน่วย (มีทั้ง 4 หน่วย)",r:["กลั่นกรองและอนุมัติข้อเสนอโครงการตามกรอบวงเงินที่ได้รับมอบ","ให้ทิศทางวิชาการเฉพาะด้านของหน่วย","กำกับผลสัมฤทธิ์พอร์ตทุนของหน่วยและรายงานต่อคณะกรรมการ รวพ."]},
+ ud:{n:"ผู้อำนวยการหน่วย",t:"บริหารพอร์ตหน่วย (มีทั้ง 4 หน่วย)",r:["บริหารพอร์ตทุนของหน่วยตามมติคณะอนุกรรมการ","กำกับ stage-gate และ milestone-based funding ทุกแผนงาน","เชื่อมโยง demand matching กับผู้ใช้ประโยชน์ (เอกชน รัฐ พื้นที่)","รายงานผลผ่านสายบริหารต่อผู้อำนวยการสำนักงาน"]},
+ u1:{n:"หน่วยบริหารจัดการทุนด้านการเพิ่มความสามารถการแข่งขัน",t:"หน่วยทุนที่ 1",c:"#EF5350",r:["เพิ่มความสามารถในการแข่งขันของประเทศด้านอุตสาหกรรมและบริการ ขับเคลื่อนเร่งรัดเทคโนโลยีและนวัตกรรมสู่การใช้ประโยชน์ สร้างความร่วมมือและร่วมลงทุน","พัฒนากำลังคนทักษะสูงเฉพาะด้านที่ขาดแคลน และผู้ประกอบการใหม่","พัฒนาโครงสร้างพื้นฐานที่จำเป็นสำหรับระบบวิจัยและนวัตกรรมตามภารกิจ"]},
+ u2:{n:"หน่วยบริหารจัดการทุนด้านการพัฒนาพื้นที่",t:"หน่วยทุนที่ 2",c:"#2DD4BF",r:["ลดความเหลื่อมล้ำ ยกระดับคุณภาพชีวิตเศรษฐกิจฐานราก กระจายความเจริญ เน้นแก้ปัญหาและพัฒนาชุมชนท้องถิ่นด้วยพื้นที่ต้นแบบ","พัฒนาระบบจัดการความรู้และบุคลากรชุมชน: นักจัดการความรู้ นวัตกรสังคม ปราชญ์ชาวบ้าน ผู้ประกอบการพื้นที่","เผยแพร่การนำผลงานวิจัยไปใช้และขยายผลสู่พื้นที่ต่าง ๆ ทั่วประเทศ"]},
+ u3:{n:"หน่วยบริหารจัดการทุนด้านเทคโนโลยีและนวัตกรรมเพื่ออุตสาหกรรมแห่งอนาคต",t:"หน่วยทุนที่ 3",c:"#5B8DEF",r:["สร้างโอกาสและรากฐานอุตสาหกรรมแห่งอนาคต: อวกาศ ปัญญาประดิษฐ์ พลังงานสะอาด ชีวโมเลกุลและเมแทบอลิซึม พร้อมรองรับการเปลี่ยนแปลงทางเทคโนโลยี","พัฒนาเทคโนโลยีและวิทยาการขั้นแนวหน้า และการสร้างสรรค์ทางดิจิทัลเพิ่มมูลค่า","พัฒนาบุคลากรสมรรถนะสูงตามภารกิจและความต้องการของประเทศ","พัฒนาโครงสร้างพื้นฐานทาง วท. ในสาขาอุตสาหกรรมแห่งอนาคต","สร้างความร่วมมือและร่วมลงทุนในและต่างประเทศด้าน วทน. ขั้นสูง"]},
+ u4:{n:"หน่วยบริหารจัดการทุนด้านการนำศิลปกรรม วิทยาการ และเทคโนโลยีที่เหมาะสมไปใช้ประโยชน์",t:"หน่วยทุนที่ 4",c:"#B784F5",r:["เพิ่มสมรรถนะการผลิต/ผลิตภาพ สร้างรายได้ ยกระดับคุณภาพชีวิตเกษตรกรและกลุ่มอาชีพ ยกระดับเศรษฐกิจฐานรากยั่งยืน","พัฒนาระบบ กลไก และผู้ให้บริการนำศิลปกรรม วิทยาการ เทคโนโลยีที่เหมาะสมไปใช้ประโยชน์","ปรับแต่งและประยุกต์ใช้เทคโนโลยีให้ใช้ได้ในวงกว้าง","ส่งเสริมและให้ค่าตอบแทนนักวิจัย/บุคลากรที่ก่อให้เกิดการใช้ประโยชน์","พัฒนาคลังข้อมูลและแพลตฟอร์มวิทยาการเทคโนโลยีและศิลปกรรมที่เหมาะสม"]}
+};
+const U=[["u1","#EF5350"],["u2","#2DD4BF"],["u3","#5B8DEF"],["u4","#B784F5"]];
+document.getElementById("units").innerHTML=U.map(([k,c])=>`
+ <div class="ucol">
+  <div class="small" data-k="sub">คณะอนุฯ ประจำหน่วย</div>
+  <div class="vline"></div>
+  <div class="small" data-k="ud">ผู้อำนวยการหน่วย</div>
+  <div class="vline"></div>
+  <div class="unode" data-k="${k}" style="border-color:${c};background:${c}18">
+   <div class="nm" style="color:${c}">${NODES[k].n.replace("หน่วยบริหารจัดการทุนด้าน","หน่วยทุน<br>")}</div></div>
+ </div>`).join("")+`
+ <div class="ucol">
+  <div class="small" data-k="deputy">รองผู้อำนวยการ</div>
+  <div class="vline"></div>
+  <div class="unode" data-k="admin" style="border-color:#8FA3C4;background:#8FA3C418">
+   <div class="nm" style="color:#C9D4E8">สำนักงาน<br>อำนวยการ</div></div>
+ </div>`;
+function showD(k){
+ const n=NODES[k];
+ document.getElementById("dt").textContent=n.n;
+ document.getElementById("dt").style.color=n.c||"#F0B429";
+ document.getElementById("dp").textContent=n.t;
+ document.getElementById("dl").innerHTML=n.r.map(x=>`<li>${x}</li>`).join("");
+ document.getElementById("detail").classList.add("show");
+ document.querySelectorAll(".node,.unode,.small").forEach(e=>e.classList.toggle("active",e.dataset.k===k));
+}
+function hideD(){document.getElementById("detail").classList.remove("show");
+ document.querySelectorAll(".active").forEach(e=>e.classList.remove("active"));}
+document.body.addEventListener("click",e=>{
+ const n=e.target.closest("[data-k]");if(n)showD(n.dataset.k);});
+const RACI=[["กิจกรรม","R ปฏิบัติ","A รับผิดชอบ","C ปรึกษา","I รับทราบ"],
+["ยุทธศาสตร์และกรอบพอร์ตทุนประจำปี","ผอ.สำนักงาน","คณะกรรมการ รวพ.","คณะอนุฯ 4 หน่วย","ทุกหน่วย"],
+["อนุมัติทุน/โครงการรายหน่วย","ผอ.หน่วย","คณะอนุฯ ประจำหน่วย","ยุทธศาสตร์/M&E","ผอ.สำนักงาน"],
+["สัญญา เบิกจ่าย ธุรการทุน","สำนักงานอำนวยการ","รองผู้อำนวยการ","ผอ.หน่วย","ตรวจสอบภายใน"],
+["Stage-gate และประเมินผลกระทบ","ผอ.หน่วย + นักวิเคราะห์","ผอ.สำนักงาน","คณะอนุฯ","คณะกรรมการ รวพ."],
+["ตรวจสอบภายใน/ความเสี่ยง","ฝ่ายตรวจสอบภายใน","คณะกรรมการตรวจสอบ","ผอ.สำนักงาน","คณะกรรมการ รวพ."]];
+document.getElementById("raci").innerHTML=RACI.map((r,i)=>
+ `<tr>${r.map(c=>i===0?`<th>${c}</th>`:`<td>${c}</td>`).join("")}</tr>`).join("");
+</script>
+</body>
+</html>

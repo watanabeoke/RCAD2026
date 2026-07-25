@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>รวพ. Manpower Model — งบ 6,000–10,000 ลบ.</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--navy:#0B1426;--panel:#111D33;--panel2:#16233E;--grid:#22314F;--text:#E8EDF6;
+--muted:#8FA3C4;--gold:#F0B429;--teal:#2DD4BF;--purple:#B784F5;--blue:#5B8DEF;--red:#EF5350}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--navy);color:var(--text);font-family:'IBM Plex Sans Thai',sans-serif;padding:32px 4vw 60px}
+.kicker{color:var(--gold);letter-spacing:.18em;font-size:.72rem;font-weight:700;font-family:'Chakra Petch'}
+h1{font-size:clamp(1.3rem,3vw,2rem);margin:.4rem 0 .25rem}
+.sub{color:var(--muted);font-size:.92rem;max-width:980px;line-height:1.65}
+.panel{background:var(--panel);border:1px solid var(--grid);border-radius:16px;padding:24px 26px;margin-top:20px}
+.panel h2{font-size:1.05rem;margin-bottom:4px}.panel .note{color:var(--muted);font-size:.8rem;margin-bottom:14px}
+.slider-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:10px 0 6px}
+input[type=range]{flex:1;min-width:260px;accent-color:var(--gold);height:6px}
+.bigval{font-family:'Chakra Petch';font-size:2.2rem;font-weight:700;color:var(--gold);min-width:210px}
+.kcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
+.kc{background:var(--panel2);border:1px solid var(--grid);border-radius:12px;padding:14px 16px}
+.kc .l{font-size:.72rem;color:var(--muted)}
+.kc .v{font-family:'Chakra Petch';font-size:1.5rem;font-weight:700;margin-top:3px}
+.chartbox{position:relative;height:380px}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--grid);text-align:center}
+th{color:var(--muted);font-size:.72rem;text-transform:uppercase}
+td:first-child,th:first-child{text-align:left}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:middle}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:14px}
+.kpi{background:var(--panel2);border:1px solid var(--grid);border-left:4px solid var(--gold);border-radius:10px;padding:13px 16px}
+.kpi .n{font-size:.85rem;font-weight:600}
+.kpi .t{font-family:'Chakra Petch';font-size:1.15rem;font-weight:700;margin:3px 0}
+.kpi .lk{font-size:.72rem;color:var(--muted)}
+.warn{color:var(--muted);font-size:.78rem;font-style:italic;margin-top:12px}
+.foot{color:var(--muted);font-size:.75rem;margin-top:34px;border-top:1px solid var(--grid);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="kicker">RCAD · รวพ. · WORKFORCE PLANNING MODEL</div>
+<h1>Manpower Model — บริหารงบประมาณ 6,000–10,000 ล้านบาท</h1>
+<div class="sub">แบบจำลองอัตรากำลังยึดโยงโครงสร้างองค์กร (4 หน่วยบริหารทุน + สำนักงานอำนวยการ + Digital PMU + ยุทธศาสตร์ + ตรวจสอบภายใน) · วิสัยทัศน์ RCAD Impact Accelerator 2030 · KPI 4 ระยะ</div>
+
+<div class="panel">
+ <h2>🎛 จำลองอัตรากำลังตามงบประมาณ (Interactive)</h2>
+ <div class="note">เลื่อนงบประมาณ → คำนวณ FTE รายสายงานด้วยกติกา: งบ +1,000 ลบ. = +15 FTE (ภารกิจ 12 : สนับสนุน 3)</div>
+ <div class="slider-wrap">
+  <input type="range" id="bud" min="6000" max="10000" step="500" value="8000">
+  <div class="bigval" id="budval">8,000 ลบ.</div>
+ </div>
+ <div class="kcards">
+  <div class="kc"><div class="l">อัตรากำลังรวม</div><div class="v" id="kfte" style="color:var(--gold)">144 FTE</div></div>
+  <div class="kc"><div class="l">ประสิทธิภาพ</div><div class="v" id="kmbf" style="color:var(--teal)">55.6 ลบ./FTE</div></div>
+  <div class="kc"><div class="l">ค่าบุคลากร/ปี</div><div class="v" id="kcost" style="color:var(--blue)">173 ลบ.</div></div>
+  <div class="kc"><div class="l">% ต่องบบริหาร</div><div class="v" id="kpct" style="color:var(--purple)">2.2%</div></div>
+  <div class="kc"><div class="l">ภารกิจ : สนับสนุน</div><div class="v" id="kmix" style="color:var(--text)">71 : 29</div></div>
+ </div>
+</div>
+
+<div class="panel">
+ <h2>📊 การจัดสรรรายสายงาน</h2>
+ <div class="note">แท่ง = FTE ต่อสายงานที่งบปัจจุบัน · ตัวเลขปรับตาม slider</div>
+ <div class="chartbox"><canvas id="bar"></canvas></div>
+ <div style="overflow-x:auto;margin-top:14px"><table id="tbl"></table></div>
+</div>
+
+<div class="panel">
+ <h2>🏗 โครงสร้างภายในหน่วยบริหารทุน (แม่แบบต่อหน่วย ~28 FTE / 2,400 ลบ.)</h2>
+ <table>
+  <tr><th>ตำแหน่ง</th><th>FTE</th><th>อัตราส่วนงาน</th></tr>
+  <tr><td>ผู้อำนวยการหน่วย</td><td>1</td><td>–</td></tr>
+  <tr><td>ผู้จัดการแผนงาน (Program Director)</td><td>5</td><td>1 : แผนงาน ~480 ลบ.</td></tr>
+  <tr><td>นักบริหารจัดการทุน (Program Officer)</td><td>15</td><td>1 : ~25 โครงการ (~160 ลบ.)</td></tr>
+  <tr><td>นักวิเคราะห์ Stage-Gate & Impact</td><td>5</td><td>ฝังเกณฑ์ทุกแผนงาน</td></tr>
+  <tr><td>เจ้าหน้าที่สัญญาและเบิกจ่าย</td><td>2</td><td>ผ่านระบบอิเล็กทรอนิกส์กลาง</td></tr>
+ </table>
+</div>
+
+<div class="panel">
+ <h2>🎯 Manpower × KPI Alignment</h2>
+ <div class="kgrid" id="kpis"></div>
+ <div class="warn">* ตัวเลขอัตรากำลังเป็นข้อเสนอเชิงแบบจำลอง (proposed model) อิง benchmark PMU ระบบ ววน. ไทย (~40–60 ลบ./FTE) และค่าบุคลากรองค์การมหาชนเฉลี่ย ~1.2 ลบ./FTE/ปี — ปรับตามภารกิจถ่ายโอนจริงและมติคณะกรรมการ</div>
+</div>
+
+<div class="foot">จัดทำ 11 ก.ค. 2026 · RCAD Impact Accelerator 2030 · Manpower Model v1</div>
+
+<script>
+const DIV=[
+ {k:"exec",n:"ผู้บริหารระดับสูง",c:"#F0B429",base:5,per1000:0.25,sup:0},
+ {k:"unit1",n:"หน่วยทุนเพิ่มความสามารถการแข่งขัน (30%)",c:"#EF5350",base:28,per1000:3.0,sup:0},
+ {k:"unit2",n:"หน่วยทุนพัฒนาพื้นที่ (25%)",c:"#2DD4BF",base:26,per1000:2.0,sup:0},
+ {k:"unit3",n:"หน่วยทุนเทคโนโลยีฯ อุตสาหกรรมอนาคต (30%)",c:"#5B8DEF",base:28,per1000:3.0,sup:0},
+ {k:"unit4",n:"หน่วยทุนนำศิลปกรรม วิทยาการฯ ใช้ประโยชน์ (15%)",c:"#B784F5",base:18,per1000:2.0,sup:0},
+ {k:"admin",n:"สำนักงานอำนวยการ (Shared Services)",c:"#8FA3C4",base:22,per1000:2.0,sup:1},
+ {k:"digital",n:"Digital PMU & Data",c:"#F59E0B",base:8,per1000:1.0,sup:1},
+ {k:"strategy",n:"ยุทธศาสตร์และประเมินผลกระทบ (M&E)",c:"#34D399",base:6,per1000:1.25,sup:1},
+ {k:"audit",n:"ฝ่ายตรวจสอบภายใน",c:"#94A3B8",base:3,per1000:0.5,sup:1}];
+const BASE=8000;
+const fmt=n=>n.toLocaleString("th-TH");
+function calc(bud){
+ const d=(bud-BASE)/1000;
+ return DIV.map(x=>({...x,fte:Math.max(1,Math.round(x.base+x.per1000*d))}));
+}
+Chart.defaults.color="#8FA3C4";Chart.defaults.borderColor="#22314F";
+Chart.defaults.font.family="'IBM Plex Sans Thai',sans-serif";
+let ch=new Chart(bar,{type:"bar",data:{labels:DIV.map(d=>d.n),datasets:[{data:DIV.map(d=>d.base),
+ backgroundColor:DIV.map(d=>d.c),borderRadius:6}]},
+ options:{indexAxis:"y",maintainAspectRatio:false,plugins:{legend:{display:false}},
+  scales:{x:{grid:{color:"#22314F"},title:{display:true,text:"FTE"}},y:{ticks:{font:{size:11}}}}}});
+function update(){
+ const bud=+document.getElementById("bud").value;
+ const rows=calc(bud);
+ const tot=rows.reduce((a,b)=>a+b.fte,0);
+ const supp=rows.filter(r=>r.sup).reduce((a,b)=>a+b.fte,0)+rows[0].fte; // support = admin+digital+strategy+audit+exec? exec นับภารกิจบริหาร -> ใช้ 4 สายสนับสนุน
+ const sup4=rows.filter(r=>r.sup).reduce((a,b)=>a+b.fte,0);
+ const mis=tot-sup4;
+ const cost=Math.round(tot*1.2);
+ document.getElementById("budval").textContent=fmt(bud)+" ลบ.";
+ document.getElementById("kfte").textContent=tot+" FTE";
+ document.getElementById("kmbf").textContent=(bud/tot).toFixed(1)+" ลบ./FTE";
+ document.getElementById("kcost").textContent=fmt(cost)+" ลบ.";
+ document.getElementById("kpct").textContent=(cost/bud*100).toFixed(1)+"%";
+ document.getElementById("kmix").textContent=Math.round(mis/tot*100)+" : "+Math.round(sup4/tot*100);
+ ch.data.datasets[0].data=rows.map(r=>r.fte);ch.update();
+ const budAlloc={unit1:.30,unit2:.25,unit3:.30,unit4:.15};
+ document.getElementById("tbl").innerHTML="<tr><th>สายงาน</th><th>FTE</th><th>งบที่ดูแล (ลบ.)</th><th>ลบ./FTE</th></tr>"+
+  rows.map(r=>{const b=budAlloc[r.k]?Math.round(bud*budAlloc[r.k]):null;
+   return `<tr><td><span class="dot" style="background:${r.c}"></span>${r.n}</td><td><b>${r.fte}</b></td>
+   <td>${b?fmt(b):"–"}</td><td>${b?Math.round(b/r.fte):"–"}</td></tr>`}).join("")+
+  `<tr><td><b>รวม</b></td><td><b>${tot}</b></td><td><b>${fmt(bud)}</b></td><td><b>${(bud/tot).toFixed(1)}</b></td></tr>`;
+}
+document.getElementById("bud").addEventListener("input",update);
+update();
+const KP=[["งบบริหารต่อบุคลากร","≥ 50 ลบ./FTE","ประสิทธิภาพ Digital PMU (กลยุทธ์ 3)","#F0B429"],
+["ค่าใช้จ่ายบุคลากรต่องบ","≤ 2.5%","องค์กรคล่องตัวตามวิสัยทัศน์","#2DD4BF"],
+["OPEX รวม","≤ 5%","Fund with Evidence","#5B8DEF"],
+["เวลาพิจารณาทุนเฉลี่ย","≤ 60 วัน (ปี 2)","1 PO : 25 โครงการ + stage-gate","#B784F5"],
+["สัดส่วน co-investment","≥ 25% (ปี 2)","ทีม demand matching ทั้ง 4 หน่วย","#EF5350"],
+["Span of control","1 : 6–8","9 สายงาน / ผอ. + รอง 2","#34D399"],
+["ภารกิจ : สนับสนุน","≥ 70 : 30","Base 102 : 42 (71:29)","#F59E0B"],
+["ผลงานเข้าสู่ตลาด/พื้นที่","≥ 40% (ปี 3–4)","Impact Analyst ประจำทุกหน่วย","#94A3B8"]];
+document.getElementById("kpis").innerHTML=KP.map(k=>`
+ <div class="kpi" style="border-left-color:${k[3]}"><div class="n">${k[0]}</div>
+ <div class="t" style="color:${k[3]}">${k[1]}</div><div class="lk">→ ${k[2]}</div></div>`).join("");
+</script>
+</body>
+</html>

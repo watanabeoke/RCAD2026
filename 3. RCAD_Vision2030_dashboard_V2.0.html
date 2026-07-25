@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>RCAD Impact Accelerator 2030 — วิสัยทัศน์ ยุทธศาสตร์ Roadmap + บท VDO</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1426;--panel:#111D33;--panel2:#16233E;--grid:#22314F;--text:#E8EDF6;
+--muted:#8FA3C4;--gold:#F0B429;--teal:#2DD4BF;--purple:#B784F5;--blue:#5B8DEF;--red:#EF5350}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--navy);color:var(--text);font-family:'IBM Plex Sans Thai',sans-serif;padding:32px 4vw 60px}
+.kicker{color:var(--gold);letter-spacing:.18em;font-size:.72rem;font-weight:700;font-family:'Chakra Petch'}
+h1{font-size:clamp(1.3rem,3vw,2.05rem);margin:.4rem 0 .25rem}
+.sub{color:var(--muted);font-size:.9rem;max-width:1000px;line-height:1.7}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 22px}
+.tab{background:var(--panel2);border:1px solid var(--grid);color:var(--muted);padding:10px 20px;border-radius:99px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit}
+.tab.active{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.page{display:none}.page.active{display:block;animation:f .3s}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.panel{background:var(--panel);border:1px solid var(--grid);border-radius:16px;padding:24px 28px;margin-bottom:20px}
+.vision-q{font-size:1.12rem;line-height:2.0;border-left:4px solid var(--gold);padding-left:22px;margin:12px 0}
+.pill{display:inline-block;background:var(--panel2);border:1px solid var(--grid);border-radius:10px;padding:8px 16px;margin:6px 8px 0 0;font-size:.86rem;font-weight:600}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.scard{background:var(--panel);border:1px solid var(--grid);border-radius:16px;overflow:hidden}
+.scard .hd{padding:15px 20px;color:var(--navy)}
+.scard .hd h3{font-size:1.05rem}.scard .hd small{opacity:.85;font-size:.76rem}
+.scard .bd{padding:14px 20px 18px;font-size:.85rem;line-height:1.75}
+.scard .bd .lb{color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.06em;margin-top:8px}
+.scard .out{background:var(--panel2);border-radius:10px;padding:10px 14px;margin-top:10px}
+.ybar{display:flex;gap:8px;margin:4px 0 18px;flex-wrap:wrap}
+.yb{flex:1;min-width:140px;padding:12px 14px;border-radius:12px;color:var(--navy);font-weight:700;cursor:pointer;
+ text-align:center;opacity:.45;transition:.2s;border:2px solid transparent}
+.yb.on{opacity:1;transform:translateY(-2px)}
+.yb small{display:block;font-weight:500;font-size:.7rem;margin-top:2px}
+.kmatrix{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.kcol{background:var(--panel2);border:1px solid var(--grid);border-radius:12px;overflow:hidden}
+.kcol .h{padding:10px 16px;font-weight:700;font-size:.9rem;color:var(--navy)}
+.kcol .it{padding:10px 16px;border-top:1px solid var(--grid)}
+.kcol .it .k{font-size:.76rem;color:var(--muted)}
+.kcol .it .v{font-family:'Chakra Petch';font-weight:700;font-size:1.2rem}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{padding:9px 11px;border-bottom:1px solid var(--grid);text-align:center}
+th{color:var(--gold);font-size:.74rem}
+td:first-child,th:first-child{text-align:left}
+td.big{font-family:'Chakra Petch';font-weight:700}
+.scene{background:var(--panel);border:1px solid var(--grid);border-left:4px solid var(--gold);border-radius:14px;padding:20px 24px;margin-bottom:16px}
+.scene .tm{font-family:'Chakra Petch';color:var(--gold);font-weight:700;font-size:.85rem}
+.scene h3{font-size:1.02rem;margin:4px 0 6px}
+.scene .cam{color:var(--teal);font-size:.78rem;margin-bottom:10px}
+.scene .tx{font-size:.94rem;line-height:2.0;color:var(--text)}
+.tips{background:linear-gradient(140deg,#1E1A0C,#14202F);border:1px solid var(--gold);border-radius:14px;padding:18px 24px}
+.tips li{margin-left:18px;font-size:.86rem;line-height:1.9}
+.note{color:var(--muted);font-size:.78rem;font-style:italic;margin-top:12px}
+.foot{color:var(--muted);font-size:.75rem;margin-top:30px;border-top:1px solid var(--grid);padding-top:14px}
+
+/* ── Video Player ── */
+.vdo-wrap{margin-bottom:24px}
+.vdo-player{position:relative;background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--grid);
+  box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.vdo-player video{width:100%;display:block;border-radius:16px}
+.vdo-header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;
+  background:linear-gradient(180deg,rgba(11,20,38,.95),rgba(11,20,38,.6));position:absolute;top:0;left:0;right:0;z-index:2;
+  opacity:1;transition:opacity .3s}
+.vdo-player:hover .vdo-header{opacity:1}
+.vdo-header .vdo-badge{font-family:'Chakra Petch';font-size:.72rem;font-weight:700;color:var(--gold);
+  background:rgba(240,180,41,.12);border:1px solid rgba(240,180,41,.3);border-radius:8px;padding:4px 12px}
+.vdo-header .vdo-dur{font-family:'Chakra Petch';font-size:.8rem;color:var(--muted)}
+.chapters{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chap{background:var(--panel2);border:1px solid var(--grid);border-radius:10px;padding:8px 14px;
+  cursor:pointer;transition:.2s;flex:1;min-width:140px}
+.chap:hover{border-color:var(--gold);transform:translateY(-2px)}
+.chap.active{border-color:var(--gold);background:rgba(240,180,41,.08)}
+.chap .ct{font-family:'Chakra Petch';font-size:.68rem;color:var(--gold);font-weight:700}
+.chap .cn{font-size:.78rem;font-weight:600;margin-top:2px}
+.chap .cd{font-size:.68rem;color:var(--muted);margin-top:1px}
+.now-playing{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 16px;
+  background:linear-gradient(135deg,rgba(240,180,41,.06),rgba(45,212,191,.04));
+  border:1px solid var(--grid);border-radius:12px}
+.now-playing .pulse{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.now-playing .np-text{font-size:.82rem;color:var(--muted)}
+.now-playing .np-text b{color:var(--text)}
+</style>
+</head>
+<body>
+<div class="kicker">รวพ. · แบบนำเสนอวิสัยทัศน์และแนวคิด · ฉบับสมัครตำแหน่ง</div>
+<h1>RCAD Impact Accelerator 2030</h1>
+<div class="sub">แนวทางการบริหารจัดการและพัฒนาระบบงานของสำนักงานเร่งรัดการวิจัยและนวัตกรรมเพื่อเพิ่มความสามารถการแข่งขันและการพัฒนาพื้นที่ (องค์การมหาชน)</div>
+
+<div class="tabs">
+ <button class="tab active" data-p="p1">① วิสัยทัศน์ & 4 ยุทธศาสตร์</button>
+ <button class="tab" data-p="p2">② Roadmap ปีที่ 1–4</button>
+ <button class="tab" data-p="p3">③ เส้นทางตัวเลขสะสม</button>
+ <button class="tab" data-p="p4">🎬 บท VDO 5 นาที</button>
+</div>
+
+<section class="page active" id="p1">
+ <div class="panel">
+  <div class="kicker">วิสัยทัศน์</div>
+  <div class="vision-q">รวพ. เป็นกลไกเร่งรัดทุนวิจัยและนวัตกรรมที่<b style="color:var(--gold)">คล่องตัว โปร่งใส</b> เชื่อมโยงรัฐ เอกชน มหาวิทยาลัย ชุมชน และพื้นที่ เพื่อเปลี่ยนผลงานวิจัยให้เป็น<b style="color:var(--teal)">ผลลัพธ์ที่ใช้ได้จริง</b> เพิ่มความสามารถการแข่งขัน สร้างอุตสาหกรรมอนาคต ยกระดับเศรษฐกิจฐานราก และพัฒนาคุณภาพชีวิตประชาชนอย่างยั่งยืน<b style="color:var(--purple)">ภายในปี 2573</b></div>
+  <span class="pill">⚡ Faster to Impact</span><span class="pill">🤝 Fair to Area</span><span class="pill">📊 Fund with Evidence</span>
+ </div>
+ <div class="sgrid" id="sgrid"></div>
+</section>
+
+<section class="page" id="p2">
+ <div class="panel">
+  <div class="kicker">เลือกปีเพื่อดู KPI ทั้ง 4 ยุทธศาสตร์</div>
+  <div class="ybar" id="ybar"></div>
+  <div class="kmatrix" id="kmatrix"></div>
+ </div>
+</section>
+
+<section class="page" id="p3">
+ <div class="panel">
+  <div class="kicker">CUMULATIVE TRAJECTORY — เส้นทางตัวเลขสะสมสู่เป้า 2030</div>
+  <div style="overflow-x:auto;margin-top:12px"><table id="cum"></table></div>
+  <div class="note">* เป้าหมายรายปีเป็นการแตกเป้าสะสม (phased targets) จากผลลัพธ์รวมที่ระบุ — ปรับตามงบประมาณจริงที่ได้รับจัดสรร</div>
+ </div>
+</section>
+
+<section class="page" id="p4">
+ <div class="panel vdo-wrap">
+  <div class="kicker">🎬 VDO นำเสนอวิสัยทัศน์ — 5 นาที</div>
+  <div style="margin-top:12px">
+   <div class="vdo-player">
+    <div class="vdo-header">
+     <span class="vdo-badge">▶ RCAD Impact Accelerator 2030</span>
+     <span class="vdo-dur" id="vdoDur">0:00 / 5:00</span>
+    </div>
+    <video id="mainVdo" controls preload="metadata" poster="">
+     <source src="VDO Pantapong T edit.mp4" type="video/mp4">
+     เบราว์เซอร์ของคุณไม่รองรับวิดีโอ
+    </video>
+   </div>
+   <div class="now-playing" id="nowPlaying">
+    <div class="pulse"></div>
+    <div class="np-text">กดเล่น หรือเลือกฉากด้านล่าง</div>
+   </div>
+   <div class="chapters" id="chapters"></div>
+  </div>
+ </div>
+ <div class="panel"><div class="kicker">📝 บทพูด VDO — 6 ฉาก (อ้างอิง)</div>
+  <div id="scenes" style="margin-top:14px"></div>
+ </div>
+ <div class="tips"><b style="color:var(--gold)">🎥 เคล็ดลับการถ่ายทำ</b><ul id="tips" style="margin-top:8px"></ul></div>
+</section>
+
+<div class="foot">จัดทำ 25 ก.ค. 2026 · V2.0 · RCAD Impact Accelerator 2030 · ชุดนำเสนอสมัครตำแหน่งผู้อำนวยการ รวพ.</div>
+
+<script>
+const S=[
+{no:1,n:"Impact Portfolio",th:"เร่งรัดพอร์ตทุนสู่ผลลัพธ์",c:"#F0B429",
+ a:"จัดพอร์ตทุนตามโจทย์แข่งขัน อุตสาหกรรมอนาคต พื้นที่ และเทคโนโลยีที่เหมาะสม ใช้ stage-gate และ milestone-based funding",
+ o:"ต้นแบบปรับใช้ได้ <b>≥ 2,000 รายการ</b> · รายได้ใหม่ <b>> 10,000 ลบ.</b> · นโยบายนำประเทศ + โมเดลพื้นที่",
+ y:[["วางพอร์ต + baseline",[["ต้นแบบสะสม","200"],["รายได้ใหม่สะสม","300 ลบ."],["พอร์ตมี stage-gate","100%"]]],
+    ["เร่งอัตราการแปลงผล",[["ต้นแบบสะสม","700"],["รายได้ใหม่สะสม","1,500 ลบ."],["Policy brief","4 ฉบับ/ปี"]]],
+    ["ขยายสเกล",[["ต้นแบบสะสม","1,500"],["รายได้ใหม่สะสม","5,000 ลบ."],["โมเดลพื้นที่","25 จังหวัด"]]],
+    ["บรรลุเป้า 2030",[["ต้นแบบสะสม","≥ 2,000"],["รายได้ใหม่สะสม","> 10,000 ลบ."],["นโยบายระดับชาติ","≥ 3 วาระ"]]]]},
+{no:2,n:"Co-Invest & Market Linkage",th:"ร่วมลงทุนและเชื่อมตลาด",c:"#2DD4BF",
+ a:"ทำ demand matching กับภาคเอกชน หน่วยงานรัฐ ท้องถิ่น และผู้ใช้ประโยชน์ พร้อม matching grant / co-investment",
+ o:"เงินลงทุนรัฐ เอกชน ท้องถิ่น เข้าสู่ระบบ ววน. <b>> 2,000 ลบ./ปี</b>",
+ y:[["สร้างกลไก 3 ทุนเร่งรัด",[["เงินร่วมลงทุน","500 ลบ."],["MOU เอกชน/ท้องถิ่น","30 ฉบับ"],["co-invest","10% พอร์ต"]]],
+    ["ขยาย demand matching",[["เงินร่วมลงทุน","1,200 ลบ."],["co-invest","20% พอร์ต"],["ดีลจับคู่ตลาด","150 ดีล"]]],
+    ["แตะเป้ารายปี",[["เงินร่วมลงทุน","2,000 ลบ./ปี"],["co-invest","25% พอร์ต"],["Leverage","0.8 : 1"]]],
+    ["ยั่งยืนต่อเนื่อง",[["เงินร่วมลงทุน","> 2,000 ลบ./ปี"],["สะสม 4 ปี","> 5,700 ลบ."],["Leverage","≥ 1 : 1"]]]]},
+{no:3,n:"Area-Based Translation",th:"แปลงผลวิจัยสู่พื้นที่",c:"#5B8DEF",
+ a:"ใช้พื้นที่เป็นห้องปฏิบัติการนวัตกรรม เชื่อมมหาวิทยาลัย ชุมชน อปท. และผู้ประกอบการท้องถิ่น",
+ o:"ลดความเหลื่อมล้ำ เพิ่มรายได้ฐานราก ลดสัดส่วนหนี้ ยกระดับคุณภาพชีวิตและ<b>ความสุขประชาชน</b>",
+ y:[["พื้นที่ต้นแบบรุ่นแรก",[["จังหวัดต้นแบบ","10"],["ครัวเรือนรับประโยชน์","5,000"],["เครือข่าย มหาลัย-อปท.","20 คู่"]]],
+    ["ขยายเครือข่าย",[["จังหวัดต้นแบบ","25"],["ครัวเรือน","25,000"],["รายได้ฐานรากเพิ่ม","≥ 10%"]]],
+    ["วัดผลกระทบเชิงลึก",[["จังหวัดต้นแบบ","45"],["ครัวเรือน","60,000"],["หนี้ครัวเรือนลด","≥ 5 จุด"]]],
+    ["ครอบคลุมทั่วประเทศ",[["จังหวัดต้นแบบ","77"],["ครัวเรือน","≥ 100,000"],["รายได้ฐานราก + ความสุข","≥ 15% / ดีขึ้น"]]]]},
+{no:4,n:"Digital PMU & Governance",th:"องค์กรดิจิทัลและธรรมาภิบาล",c:"#B784F5",
+ a:"ระบบข้อมูลกลาง dashboard ปรับรูปแบบลงทะเบียน shared services และ evidence-based reporting",
+ o:"องค์กรโปร่งใส ทันสมัย วัดผลได้ ลดภาระธุรการ ตัดสินใจทันเวลา <b>ด้วยปัญญาประดิษฐ์และ EA</b>",
+ y:[["วางฐานดิจิทัล",[["Dashboard + e-grant","100% ทุนใหม่"],["Baseline KPI","100%"],["EA Blueprint","1 ฉบับ"]]],
+    ["AI ช่วยงานหลัก",[["เวลาพิจารณาทุน","≤ 60 วัน"],["AI-assisted review","ทุกแผนงาน"],["พึงพอใจผู้รับทุน","≥ 85%"]]],
+    ["Evidence เรียลไทม์",[["รายงานเรียลไทม์","บอร์ด/สาธารณะ"],["ธุรการอัตโนมัติ AI","≥ 50%"],["OPEX","≤ 4.5%"]]],
+    ["องค์กรอัจฉริยะเต็มรูป",[["EA Maturity","ระดับ 4"],["OPEX","≤ 4%"],["งบ/บุคลากร","≥ 55 ลบ./FTE"]]]]}];
+const THEME=[["Foundation","ตั้งระบบให้ทำงานได้จริง","#F0B429"],["Acceleration","เร่งแปลงผล + ร่วมลงทุน","#2DD4BF"],
+ ["Scale","ขยายทั่วประเทศ วัดผลลึก","#5B8DEF"],["Impact 2030","บรรลุเป้า ส่งมอบนโยบาย","#B784F5"]];
+
+document.getElementById("sgrid").innerHTML=S.map(s=>`
+ <div class="scard"><div class="hd" style="background:${s.c}"><h3>ยุทธศาสตร์ ${s.no}: ${s.n}</h3><small>${s.th}</small></div>
+ <div class="bd"><div class="lb">แนวทางดำเนินงาน</div>${s.a}
+ <div class="out"><div class="lb" style="margin-top:0">ผลลัพธ์เป้าหมาย</div>${s.o}</div></div></div>`).join("");
+
+let year=0;
+const yb=document.getElementById("ybar");
+yb.innerHTML=THEME.map((t,i)=>`<div class="yb ${i===0?'on':''}" data-y="${i}" style="background:${t[2]}">ปีที่ ${i+1} · ${t[0]}<small>${t[1]}</small></div>`).join("");
+function renderYear(){
+ document.getElementById("kmatrix").innerHTML=S.map(s=>{
+  const [focus,kpis]=s.y[year];
+  return `<div class="kcol"><div class="h" style="background:${s.c}">ยุทธศาสตร์ ${s.no} · ${s.n}<div style="font-size:.72rem;font-weight:500">${focus}</div></div>
+  ${kpis.map(([k,v])=>`<div class="it"><div class="k">${k}</div><div class="v" style="color:${s.c}">${v}</div></div>`).join("")}</div>`;
+ }).join("");
+}
+renderYear();
+yb.addEventListener("click",e=>{const b=e.target.closest(".yb");if(!b)return;
+ year=+b.dataset.y;document.querySelectorAll(".yb").forEach(x=>x.classList.toggle("on",x===b));renderYear();});
+
+const CUM=[["ตัวชี้วัดหลัก","ปี 1","ปี 2","ปี 3","ปี 4 (เป้า)"],
+["ต้นแบบปรับใช้ได้ (สะสม)","200","700","1,500","≥ 2,000"],
+["รายได้ใหม่ (สะสม, ลบ.)","300","1,500","5,000","> 10,000"],
+["เงินร่วมลงทุนเข้าระบบ ววน. (ลบ./ปี)","500","1,200","2,000","> 2,000 ต่อเนื่อง"],
+["จังหวัดต้นแบบพัฒนาพื้นที่","10","25","45","77"],
+["ครัวเรือนฐานรากรับประโยชน์ (สะสม)","5,000","25,000","60,000","≥ 100,000"],
+["เวลาพิจารณาทุนเฉลี่ย","baseline","≤ 60 วัน","≤ 60 วัน","≤ 60 วัน"],
+["OPEX องค์กร","≤ 5%","≤ 4.5%","≤ 4.5%","≤ 4%"]];
+document.getElementById("cum").innerHTML=CUM.map((r,i)=>
+ `<tr>${r.map((c,ci)=>i===0?`<th>${c}</th>`:(ci===4?`<td class="big" style="color:#F0B429">${c}</td>`:(ci===0?`<td>${c}</td>`:`<td class="big">${c}</td>`))).join("")}</tr>`).join("");
+
+const SC=[
+[1,"0:00–0:20","Hook — คำถามเปิด","ผู้สมัครมองกล้อง ฉากเรียบ แสงอบอุ่น",
+"งานวิจัยไทยจำนวนมาก จบลงที่ชั้นวางรายงาน ทั้งที่ประเทศลงทุนไปมหาศาล คำถามของผมไม่ใช่ “เราจะให้ทุนอย่างไร” แต่คือ “เราจะเร่งให้งานวิจัยกลายเป็นรายได้ เป็นคุณภาพชีวิต และเป็นอนาคตของประเทศ ได้เร็วแค่ไหน” นั่นคือเหตุผลที่ผมมายืนอยู่ตรงนี้ครับ"],
+[2,"0:20–1:05","ตัวตนและความพร้อม","B-roll: ภาพการทำงานจริง EA diagram, dashboard, ลงพื้นที่",
+"ผม [ชื่อผู้สมัคร] ตลอดเส้นทางการทำงาน ผมยืนอยู่บนจุดตัดของสามโลก หนึ่ง โลกวิชาการและการวิจัยด้านสาธารณสุขและนวัตกรรม สอง โลกของสถาปัตยกรรมองค์กรและระบบดิจิทัลภาครัฐ และสาม โลกของการพัฒนาพื้นที่และชุมชน ผมเคยออกแบบระบบงานให้หน่วยงานรัฐหลายแห่ง เห็นทั้งจุดที่ระบบราชการติดขัด และจุดที่เทคโนโลยีปลดล็อกได้จริง ประสบการณ์นี้ทำให้ผมเชื่อว่า รวพ. ไม่ควรเป็นเพียงหน่วยให้ทุนแห่งใหม่ แต่ต้องเป็น “ตัวเร่งผลลัพธ์” ของทั้งระบบ ววน."],
+[3,"1:05–1:45","วิสัยทัศน์ RCAD Impact Accelerator 2030","กราฟิกชื่อวิสัยทัศน์ + หลักบริหาร 3 คำ",
+"วิสัยทัศน์ของผมคือ RCAD Impact Accelerator 2030 — ภายในปี 2573 รวพ. จะเป็นกลไกเร่งรัดทุนวิจัยและนวัตกรรมที่คล่องตัว โปร่งใส และเชื่อมรัฐ เอกชน มหาวิทยาลัย ชุมชน และพื้นที่เข้าด้วยกัน บนหลักบริหารสามคำ Faster to Impact เร็วสู่ผลลัพธ์ Fair to Area เป็นธรรมต่อพื้นที่ และ Fund with Evidence ให้ทุนด้วยหลักฐาน"],
+[4,"1:45–3:45","4 ยุทธศาสตร์ + ตัวเลขที่จับต้องได้","กราฟิก 4 บล็อกทีละบล็อก ตัวเลขเด้งขึ้น (lower-third)",
+"ผมจะขับเคลื่อนด้วยสี่ยุทธศาสตร์ครับ หนึ่ง Impact Portfolio จัดพอร์ตทุนตามโจทย์ประเทศ ใช้ stage-gate ทุกโครงการ เป้าหมายชัดเจน ต้นแบบที่ปรับใช้ได้ไม่ต่ำกว่าสองพันรายการ สร้างรายได้ใหม่กว่าหนึ่งหมื่นล้านบาท สอง Co-Invest and Market Linkage จับคู่อุปสงค์กับเอกชน รัฐ และท้องถิ่น ดึงเงินลงทุนเข้าระบบ ววน. มากกว่าสองพันล้านบาทต่อปี เพราะทุนรัฐต้องเป็นคานงัด ไม่ใช่เงินให้เปล่า สาม Area-Based Translation ใช้พื้นที่เป็นห้องปฏิบัติการนวัตกรรม เชื่อมมหาวิทยาลัยกับชุมชนและ อปท. เพื่อเพิ่มรายได้ฐานราก ลดหนี้ครัวเรือน และยกระดับความสุขของประชาชน จากสิบจังหวัดต้นแบบในปีแรก สู่ครบทั้งเจ็ดสิบเจ็ดจังหวัดในปีที่สี่ และสี่ Digital PMU and Governance องค์กรที่ขับเคลื่อนด้วยข้อมูลกลาง ปัญญาประดิษฐ์ และสถาปัตยกรรมองค์กร ลดเวลาพิจารณาทุนเหลือไม่เกินหกสิบวัน และคุมค่าใช้จ่ายดำเนินงานไม่เกินร้อยละสี่"],
+[5,"3:45–4:30","Roadmap ปีที่ 1–4","เส้น timeline สี่ช่วงไล่สี ทอง-เขียว-น้ำเงิน-ม่วง",
+"ทั้งหมดนี้ไม่ใช่คำสัญญาลอย ๆ แต่คือแผนสี่ปีที่วัดได้ทุกไตรมาส ปีที่หนึ่ง Foundation ตั้งระบบให้ทำงานได้จริงใน 100 วันแรก มี War Room มี dashboard และทุนเร่งรัดสามรูปแบบ ปีที่สอง Acceleration เร่งอัตราแปลงผล เวลาพิจารณาทุนต้องไม่เกินหกสิบวัน ปีที่สาม Scale ขยายสู่สี่สิบห้าจังหวัด เงินร่วมลงทุนแตะสองพันล้านต่อปี และปีที่สี่ Impact 2030 ส่งมอบต้นแบบครบสองพันรายการ รายได้ใหม่ทะลุหนึ่งหมื่นล้านบาท พร้อมข้อเสนอนโยบายระดับชาติ"],
+[6,"4:30–5:00","ปิด — คำมั่นต่อกรรมการ","กลับมามองกล้อง ใกล้ขึ้นเล็กน้อย จบ freeze frame โลโก้ รวพ.",
+"ท่านกรรมการครับ ประเทศไทยไม่ได้ขาดงานวิจัยดี ๆ เราขาดกลไกที่เร่งให้มันไปถึงมือประชาชนเร็วพอ ผมพร้อมนำ รวพ. ด้วยระบบที่โปร่งใส ทีมที่คล่องตัว และเป้าหมายที่วัดได้จริงทุกตัวเลข เพราะสิ่งที่ผมอยากส่งมอบ ไม่ใช่แค่รายงานประจำปี แต่คืออนาคตที่งานวิจัยไทยเลี้ยงชีวิตคนไทยได้จริง ขอบคุณครับ"]];
+document.getElementById("scenes").innerHTML=SC.map(s=>`
+ <div class="scene"><span class="tm">ฉาก ${s[0]} · ${s[1]}</span><h3>${s[2]}</h3>
+ <div class="cam">🎥 ${s[3]}</div><div class="tx">${s[4]}</div></div>`).join("");
+const TIPS=["ความยาวบทพูดรวม ~730 คำ ≈ 5 นาที ที่จังหวะ 145–150 คำ/นาที — เว้นจังหวะหลังตัวเลขสำคัญ",
+"ตัวเลขทุกตัวขึ้นกราฟิก lower-third ขณะพูด: 2,000 ต้นแบบ · 10,000 ลบ. · 2,000 ลบ./ปี · 77 จังหวัด · 60 วัน · 4%",
+"โทนภาพ dark navy + ทอง ให้เป็น brand เดียวกับเอกสารนำเสนอทั้งชุด",
+"ฉาก 4 คือหัวใจ (2 นาที) — ซ้อมจังหวะแต่ละยุทธศาสตร์ ~30 วินาทีเท่ากัน",
+"ปิดด้วย freeze frame โลโก้ รวพ. + ข้อความ 'RCAD Impact Accelerator 2030'"];
+document.getElementById("tips").innerHTML=TIPS.map(t=>`<li>${t}</li>`).join("");
+
+/* ── Video Chapter Logic ── */
+const CHAPS=[
+ {no:1,time:0,end:20,title:"Hook — คำถามเปิด",ts:"0:00"},
+ {no:2,time:20,end:65,title:"ตัวตนและความพร้อม",ts:"0:20"},
+ {no:3,time:65,end:105,title:"วิสัยทัศน์ RCAD 2030",ts:"1:05"},
+ {no:4,time:105,end:225,title:"4 ยุทธศาสตร์ + ตัวเลข",ts:"1:45"},
+ {no:5,time:225,end:270,title:"Roadmap ปีที่ 1–4",ts:"3:45"},
+ {no:6,time:270,end:300,title:"ปิด — คำมั่น",ts:"4:30"}
+];
+const chapBox=document.getElementById("chapters");
+chapBox.innerHTML=CHAPS.map(ch=>`
+ <div class="chap" data-t="${ch.time}">
+  <div class="ct">ฉาก ${ch.no} · ${ch.ts}</div>
+  <div class="cn">${ch.title}</div>
+ </div>`).join("");
+
+const vdo=document.getElementById("mainVdo");
+const durEl=document.getElementById("vdoDur");
+const npEl=document.getElementById("nowPlaying");
+
+function fmtTime(s){const m=Math.floor(s/60);return m+":"+("0"+Math.floor(s%60)).slice(-2)}
+
+vdo.addEventListener("timeupdate",()=>{
+ const t=vdo.currentTime;
+ durEl.textContent=fmtTime(t)+" / "+fmtTime(vdo.duration||300);
+ let cur=CHAPS[0];
+ for(const ch of CHAPS){if(t>=ch.time)cur=ch;}
+ document.querySelectorAll(".chap").forEach((el,i)=>el.classList.toggle("active",i===cur.no-1));
+ npEl.innerHTML=`<div class="pulse"></div><div class="np-text">ฉาก ${cur.no}: <b>${cur.title}</b></div>`;
+});
+
+chapBox.addEventListener("click",e=>{
+ const ch=e.target.closest(".chap");
+ if(!ch)return;
+ vdo.currentTime=+ch.dataset.t;
+ vdo.play();
+});
+
+document.querySelector(".tabs").addEventListener("click",e=>{
+ const b=e.target.closest(".tab");if(!b)return;
+ document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ b.classList.add("active");document.getElementById(b.dataset.p).classList.add("active");});
+</script>
+</body>
+</html>

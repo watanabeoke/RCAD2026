@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Executive Dashboard | รวพ. (RCAD) ปีงบประมาณ 2569</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A1424;--bg2:#0f1c33;--surf:#152441;--surf2:#1b2e52;--bd:#26385f;--bd2:#38507f;
+  --gold:#E0A82E;--teal:#2DD4BF;--blue:#60A5FA;--purple:#A78BFA;--red:#F87171;--green:#34D399;
+  --tx:#e6eefc;--tx2:#93a6cc;--tx3:#5f7399;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Thai',sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;display:flex}
+a{color:inherit;text-decoration:none}
+/* SIDEBAR */
+.side{position:fixed;top:0;left:0;width:250px;height:100vh;background:var(--bg2);border-right:1px solid var(--bd);
+  padding:22px 16px;overflow-y:auto;z-index:50;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:11px;padding:6px 6px 16px;border-bottom:1px solid var(--bd);margin-bottom:10px}
+.brand-badge{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-family:'Chakra Petch';font-weight:700;font-size:15px;color:#06101f;background:linear-gradient(135deg,var(--teal),var(--blue))}
+.brand-t b{font-family:'Chakra Petch';font-size:16px;display:block}
+.brand-t span{font-size:10px;color:var(--tx2);font-family:'JetBrains Mono'}
+.fy{font-family:'JetBrains Mono';font-size:11px;color:var(--gold);background:rgba(224,168,46,.12);border:1px solid var(--bd2);
+  padding:5px 10px;border-radius:7px;text-align:center;margin-bottom:8px}
+.nav-h{font-size:10px;letter-spacing:1.5px;color:var(--tx3);font-family:'JetBrains Mono';margin:10px 8px 4px}
+.nav a{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;font-size:13.5px;color:var(--tx2);transition:.15s}
+.nav a:hover,.nav a.active{background:var(--surf);color:var(--tx)}
+.nav a.active{box-shadow:inset 3px 0 0 var(--teal)}
+.side-foot{margin-top:auto;font-size:10px;color:var(--tx3);padding-top:12px;border-top:1px solid var(--bd);line-height:1.6}
+/* MAIN */
+.main{margin-left:250px;flex:1;min-width:0;padding:0 0 60px}
+.topbar{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:14px 32px;background:rgba(10,20,36,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.topbar h1{font-family:'Chakra Petch';font-size:17px;font-weight:600}
+.topbar .tb-r{display:flex;align-items:center;gap:10px}
+.tag{font-family:'JetBrains Mono';font-size:10px;padding:4px 9px;border-radius:6px;border:1px solid var(--bd2);color:var(--tx2)}
+.clock{font-family:'JetBrains Mono';font-size:12px;color:var(--teal)}
+.wrap{padding:28px 32px;max-width:1200px}
+section{scroll-margin-top:70px}
+.sec-h{display:flex;align-items:center;gap:12px;margin:34px 0 16px}
+.sec-h h2{font-family:'Chakra Petch';font-size:20px;font-weight:600}
+.sec-h .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--bd),transparent)}
+.sec-h .bdg{font-family:'JetBrains Mono';font-size:10px;color:var(--tx3)}
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--surf),var(--bg2));border:1px solid var(--bd);border-radius:18px;padding:26px 28px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:-60px;right:-40px;width:260px;height:260px;background:radial-gradient(circle,rgba(45,212,191,.14),transparent 70%)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.grade{flex-shrink:0;width:74px;height:74px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--gold),#c98f22);color:#241803;font-family:'Chakra Petch';font-weight:700}
+.grade b{font-size:26px;line-height:1} .grade span{font-size:9px;font-family:'JetBrains Mono'}
+.hero h2{font-family:'Chakra Petch';font-size:23px;margin-bottom:4px}
+.hero .sub{font-size:12px;color:var(--tx2);font-family:'JetBrains Mono'}
+.hero p{color:var(--tx2);font-size:14px;line-height:1.85;max-width:760px;margin-top:12px;position:relative}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-top:20px}
+.kpi{position:relative;background:var(--surf);border:1px solid var(--bd);border-radius:13px;padding:16px 15px;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--c)}
+.kpi-ic{font-size:19px} .kpi-v{font-family:'Chakra Petch';font-weight:700;font-size:23px;color:var(--c);margin-top:5px}
+.kpi-l{font-size:11.5px;color:var(--tx2);margin-top:3px} .kpi-l span{display:block;font-size:9px;color:var(--tx3);font-family:'JetBrains Mono'}
+.kpi-tag{position:absolute;top:9px;right:10px;font-size:8px;font-family:'JetBrains Mono';color:var(--tx3);border:1px solid var(--bd);padding:1px 5px;border-radius:4px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+/* UNIT CARDS */
+.ucards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.ucard{background:var(--surf);border:1px solid var(--bd);border-radius:14px;padding:18px;transition:.2s;border-top:3px solid var(--c)}
+.ucard:hover{transform:translateY(-3px);background:var(--surf2)}
+.ucard-top{display:flex;justify-content:space-between;align-items:center}
+.ucard-ic{font-size:24px} .ucard-no{font-family:'JetBrains Mono';font-size:10px;color:var(--c);border:1px solid var(--bd2);padding:2px 7px;border-radius:5px}
+.ucard-name{font-family:'Chakra Petch';font-weight:600;font-size:15px;margin-top:11px;line-height:1.4}
+.ucard-en{font-size:10.5px;color:var(--tx3);font-family:'JetBrains Mono';margin-top:3px;line-height:1.4}
+.ucard-stats{display:flex;gap:6px;margin:13px 0 10px}
+.ucard-stats div{flex:1;background:var(--bg2);border-radius:8px;padding:8px 4px;text-align:center}
+.ucard-stats b{font-family:'Chakra Petch';font-size:16px;display:block;color:var(--tx)} .ucard-stats span{font-size:9px;color:var(--tx3)}
+.bar{position:relative;height:7px;background:var(--bg2);border-radius:4px;overflow:visible;margin-bottom:9px}
+.bar-f{height:100%;border-radius:4px} .bar-t{position:absolute;top:-2px;width:2px;height:11px;background:var(--tx);opacity:.6}
+.ucard-foot{font-size:10.5px;color:var(--tx3)} .ucard-foot a{color:var(--c)}
+@media(max-width:980px){.ucards{grid-template-columns:repeat(2,1fr)}}
+/* TABLES */
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px}
+th{background:var(--bg2);color:var(--gold);font-family:'Chakra Petch';font-weight:600;text-align:left;padding:11px 13px;border-bottom:1px solid var(--bd)}
+td{padding:10px 13px;border-bottom:1px solid var(--bd);color:var(--tx);vertical-align:middle}
+tr:last-child td{border-bottom:none} tbody tr:hover{background:var(--surf)}
+.chip{font-family:'JetBrains Mono';font-size:9.5px;padding:2px 7px;border-radius:5px;color:var(--c);border:1px solid var(--c)}
+.mini-bar{display:inline-block;width:60px;height:6px;background:var(--bg2);border-radius:3px;overflow:hidden;vertical-align:middle;margin-right:6px}
+.mini-bar div{height:100%}
+.stt{font-family:'JetBrains Mono';font-size:9.5px;padding:3px 8px;border-radius:5px}
+.st-done{color:var(--green);background:rgba(52,211,153,.13)} .st-prog{color:var(--blue);background:rgba(96,165,250,.13)}
+.st-plan{color:var(--gold);background:rgba(224,168,46,.13)} .st-late{color:var(--red);background:rgba(248,113,113,.13)}
+.kc{font-family:'JetBrains Mono';color:var(--teal);font-weight:600}
+/* SERVICE GRID */
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.svc{display:flex;gap:11px;align-items:flex-start;background:var(--surf);border:1px solid var(--bd);border-radius:11px;padding:13px 14px;border-left:3px solid var(--c)}
+.svc-ic{font-size:18px} .svc-tx{flex:1;font-size:12.5px;line-height:1.55} .svc-tag{font-family:'JetBrains Mono';font-size:9px;color:var(--tx3)}
+@media(max-width:900px){.svcs{grid-template-columns:1fr}}
+/* PROGRESS */
+.pbs{background:var(--surf);border:1px solid var(--bd);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.pb{display:flex;align-items:center;gap:14px}
+.pb-l{width:280px;font-size:13px;flex-shrink:0} .pb-track{flex:1;height:10px;background:var(--bg2);border-radius:5px;overflow:hidden}
+.pb-f{height:100%;border-radius:5px;transition:width 1s ease} .pb-v{width:46px;text-align:right;font-family:'Chakra Petch';font-weight:600;font-size:14px}
+@media(max-width:700px){.pb-l{width:150px;font-size:11px}}
+/* ACTIVITY */
+.acts{display:flex;flex-direction:column;gap:9px}
+.act{display:flex;align-items:center;gap:13px;background:var(--surf);border:1px solid var(--bd);border-radius:11px;padding:12px 15px}
+.act-dot{width:9px;height:9px;border-radius:50%;background:var(--teal);flex-shrink:0}
+.act-body{flex:1} .act-t{font-size:13px;line-height:1.45} .act-m{font-size:10.5px;color:var(--tx3);font-family:'JetBrains Mono';margin-top:2px}
+.act-s{font-family:'JetBrains Mono';font-size:10px;color:var(--gold);flex-shrink:0}
+/* UNIT DEEP */
+.unit-sec{background:var(--surf);border:1px solid var(--bd);border-radius:16px;padding:22px 24px;margin-bottom:16px;border-top:3px solid var(--c)}
+.unit-head{display:flex;align-items:center;gap:14px}
+.unit-ic{font-size:30px} .unit-title{font-family:'Chakra Petch';font-weight:600;font-size:18px}
+.unit-en{font-size:11px;color:var(--tx3);font-family:'JetBrains Mono';margin-top:2px}
+.unit-prog{margin-left:auto;text-align:center;font-family:'Chakra Petch';font-weight:700;color:var(--c);font-size:22px;line-height:1}
+.unit-prog span{display:block} .unit-prog{font-size:11px;color:var(--tx3);font-weight:400}
+.unit-prog span{font-size:24px;color:var(--c);font-weight:700;font-family:'Chakra Petch'}
+.unit-mission{color:var(--tx2);font-size:13px;line-height:1.8;margin:12px 0 16px}
+.unit-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:18px}
+.unit-strat h4,.unit-tbl h4{font-family:'Chakra Petch';font-size:13px;color:var(--gold);margin-bottom:10px}
+.unit-strat ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.unit-strat li{position:relative;padding-left:18px;font-size:12.5px;color:var(--tx);line-height:1.6}
+.unit-strat li::before{content:'▹';position:absolute;left:0;color:var(--c)}
+@media(max-width:900px){.unit-grid{grid-template-columns:1fr}}
+/* DIRECTORATE */
+.dcs{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}
+.dc{background:var(--surf);border:1px solid var(--bd);border-radius:11px;padding:14px;text-align:center}
+.dc-n{font-size:12px;margin-bottom:9px;min-height:32px} .dc-bar{height:6px;background:var(--bg2);border-radius:3px;overflow:hidden}
+.dc-bar div{height:100%;background:var(--purple)} .dc-v{font-family:'Chakra Petch';font-weight:600;font-size:15px;margin-top:6px}
+@media(max-width:900px){.dcs{grid-template-columns:repeat(2,1fr)}}
+/* PILLARS */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px}
+.pillar{background:var(--surf);border:1px solid var(--bd);border-radius:14px;padding:20px;border-top:3px solid var(--c)}
+.pillar-no{width:34px;height:34px;border-radius:9px;background:var(--c);color:#06101f;font-family:'Chakra Petch';font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
+.pillar-title{font-family:'Chakra Petch';font-weight:600;font-size:15px;margin:11px 0 8px;line-height:1.4}
+.pillar-obj{font-size:12px;color:var(--tx2);line-height:1.7}
+.pillar-kr{margin-top:12px} .pillar-kr span{font-family:'JetBrains Mono';font-size:9.5px;color:var(--c);letter-spacing:1px}
+.pillar-kr ul{list-style:none;margin-top:7px;display:flex;flex-direction:column;gap:6px}
+.pillar-kr li{position:relative;padding-left:16px;font-size:11.5px;color:var(--tx);line-height:1.55}
+.pillar-kr li::before{content:'✦';position:absolute;left:0;color:var(--c)}
+@media(max-width:900px){.pillars{grid-template-columns:1fr}}
+.foot{text-align:center;color:var(--tx3);font-size:11.5px;line-height:1.9;padding:30px 20px 0;margin-top:30px;border-top:1px solid var(--bd)}
+.foot b{color:var(--tx2);font-family:'Chakra Petch'}
+.disc{background:rgba(224,168,46,.08);border:1px solid var(--bd2);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 16px;font-size:12px;color:var(--tx2);margin:18px 0}
+/* mobile sidebar */
+.burger{display:none;background:var(--surf);border:1px solid var(--bd2);color:var(--tx);width:38px;height:38px;border-radius:9px;font-size:17px;cursor:pointer}
+@media(max-width:860px){.side{transform:translateX(-100%);transition:.3s}.side.open{transform:translateX(0)}.main{margin-left:0}.burger{display:block}}
+</style>
+</head>
+<body>
+<aside class="side" id="side">
+  <div class="brand"><div class="brand-badge">รวพ.</div><div class="brand-t"><b>RCAD</b><span>Executive Dashboard</span></div></div>
+  <div class="fy">ปีงบประมาณ 2569</div>
+  <div class="nav-h">เมนูหลัก</div>
+  <nav class="nav">
+    <a href="#overview" class="active">◎ ภาพรวมองค์กร</a>
+    <a href="#units">⊞ 4 หน่วยบริหารจัดการทุน</a>
+    <a href="#latest">✎ โครงการเด่นล่าสุด</a>
+    <a href="#services">🧭 ยุทธศาสตร์และแผนงาน</a>
+    <a href="#progress">↗ ความก้าวหน้าเปรียบเทียบ</a>
+    <a href="#activity">📣 กิจกรรมล่าสุด</a>
+  </nav>
+  <div class="nav-h">รายหน่วยงาน</div>
+  <nav class="nav">
+    <a href="#pmuc">🚀 หน่วยแข่งขัน (บพข.)</a>
+    <a href="#pmua">🌏 หน่วยพื้นที่ (บพท.)</a>
+    <a href="#pmub">🧠 หน่วยกำลังคน (บพค.)</a>
+    <a href="#pmuat">🔧 หน่วยเทคโนโลยีเหมาะสม</a>
+    <a href="#directorate">🏛️ สำนักอำนวยการ</a>
+  </nav>
+  <div class="nav-h">ยุทธศาสตร์</div>
+  <nav class="nav">
+    <a href="#summary">📊 สรุปภาพรวม</a>
+    <a href="#framework">🎯 กรอบยุทธศาสตร์ + KPI</a>
+  </nav>
+  <div class="side-foot"><b style="color:var(--tx2)">สำนักงานเร่งรัดการวิจัยและนวัตกรรมเพื่อเพิ่มความสามารถการแข่งขันและการพัฒนาพื้นที่ (องค์การมหาชน)</b><br>กระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม (อว.)</div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px"><button class="burger" onclick="document.getElementById('side').classList.toggle('open')">☰</button><h1>ระบบบริหารผลการดำเนินงาน · รวพ.</h1></div>
+    <div class="tb-r"><span class="tag">องค์การมหาชน</span><span class="tag">อว.</span><span class="clock" id="clock">--:--:--</span></div>
+  </div>
+  <div class="wrap">
+
+    <section id="overview">
+      <div class="sec-h"><h2>ภาพรวมองค์กร</h2><div class="ln"></div><span class="bdg">FISCAL 2569</span></div>
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <h2>สำนักงานเร่งรัดการวิจัยและนวัตกรรมเพื่อเพิ่มความสามารถการแข่งขันและการพัฒนาพื้นที่ (องค์การมหาชน)</h2>
+            <div class="sub">Research and Innovation Acceleration Agency for Competitiveness and Area Development (RCAD)</div>
+          </div>
+          <div class="grade"><b>A⁻</b><span>OVERALL</span></div>
+        </div>
+        <p>เร่งรัดการวิจัยและนวัตกรรมเพื่อเพิ่มความสามารถการแข่งขันของภาคการผลิต-บริการ พัฒนากำลังคนขั้นแนวหน้า และยกระดับคุณภาพชีวิต-เศรษฐกิจฐานรากในพื้นที่ ด้วยการบูรณาการห่วงโซ่คุณค่าจาก Silos สู่ Co-creation</p>
+      </div>
+      <div class="kpis"><div class="kpi" style="--c:#2DD4BF">
+  <div class="kpi-ic">📁</div>
+  <div class="kpi-v">1,314+</div>
+  <div class="kpi-l">โครงการวิจัยรวม (3 หน่วย)<span>Total Projects</span></div>
+  <div class="kpi-tag">demo/รวม</div>
+</div><div class="kpi" style="--c:#E0A82E">
+  <div class="kpi-ic">💰</div>
+  <div class="kpi-v">5,290</div>
+  <div class="kpi-l">งบให้ทุน/ปี (ล้านบาท)<span>Annual Grant Budget</span></div>
+  <div class="kpi-tag">เป้าหมาย</div>
+</div><div class="kpi" style="--c:#60A5FA">
+  <div class="kpi-ic">🏛️</div>
+  <div class="kpi-v">150+</div>
+  <div class="kpi-l">หน่วยงาน/มหาวิทยาลัยเครือข่าย<span>Network Partners</span></div>
+  <div class="kpi-tag">บพท. 152</div>
+</div><div class="kpi" style="--c:#A78BFA">
+  <div class="kpi-ic">👥</div>
+  <div class="kpi-v">210</div>
+  <div class="kpi-l">อัตรากำลัง (5 ปีแรก)<span>Headcount (Yr 1-5)</span></div>
+  <div class="kpi-tag">แผน</div>
+</div><div class="kpi" style="--c:#F87171">
+  <div class="kpi-ic">🎯</div>
+  <div class="kpi-v">2%</div>
+  <div class="kpi-l">เป้า R&amp;D ต่อ GDP (2570)<span>R&amp;D / GDP Target</span></div>
+  <div class="kpi-tag">เป้าหมาย</div>
+</div></div>
+      <div class="disc">⚠ หมายเหตุ: แดชบอร์ดบูรณาการ 3 หน่วยบริหารจัดการทุน (บพท. · บพค. · บพข.) สู่ รวพ. — ตัวเลขเชิงปฏิบัติการบางส่วนเป็นค่าสาธิต (demo) สำหรับระบบรายงานผล</div>
+    </section>
+
+    <section id="units">
+      <div class="sec-h"><h2>4 หน่วยบริหารจัดการทุน (PMU)</h2><div class="ln"></div><span class="bdg">บพข. · บพท. · บพค. + เทคโนโลยีเหมาะสม</span></div>
+      <div class="ucards"><div class="ucard" style="--c:#2DD4BF">
+      <div class="ucard-top"><span class="ucard-ic">🚀</span><span class="ucard-no">หน่วยที่ 1</span></div>
+      <div class="ucard-name">หน่วยเพิ่มความสามารถการแข่งขัน</div>
+      <div class="ucard-en">Competitiveness Enhancement (PMU-C / บพข.)</div>
+      <div class="ucard-stats">
+        <div><b>420</b><span>โครงการ</span></div>
+        <div><b>1,600</b><span>งบ (ลบ.)</span></div>
+        <div><b>76%</b><span>ก้าวหน้า</span></div>
+      </div>
+      <div class="bar"><div class="bar-f" style="width:76%;background:#2DD4BF"></div><div class="bar-t" style="left:80%"></div></div>
+      <div class="ucard-foot">เป้าไตรมาส 80% · <a href="#pmuc">ดูรายละเอียด →</a></div>
+    </div><div class="ucard" style="--c:#E0A82E">
+      <div class="ucard-top"><span class="ucard-ic">🌏</span><span class="ucard-no">หน่วยที่ 2</span></div>
+      <div class="ucard-name">หน่วยพัฒนาพื้นที่</div>
+      <div class="ucard-en">Area-Based Development (PMU-A / บพท.)</div>
+      <div class="ucard-stats">
+        <div><b>654</b><span>โครงการ</span></div>
+        <div><b>3,766</b><span>งบ (ลบ.)</span></div>
+        <div><b>82%</b><span>ก้าวหน้า</span></div>
+      </div>
+      <div class="bar"><div class="bar-f" style="width:82%;background:#E0A82E"></div><div class="bar-t" style="left:80%"></div></div>
+      <div class="ucard-foot">เป้าไตรมาส 80% · <a href="#pmua">ดูรายละเอียด →</a></div>
+    </div><div class="ucard" style="--c:#60A5FA">
+      <div class="ucard-top"><span class="ucard-ic">🧠</span><span class="ucard-no">หน่วยที่ 3</span></div>
+      <div class="ucard-name">หน่วยเทคโนโลยีเพื่ออุตสาหกรรมแห่งอนาคต</div>
+      <div class="ucard-en">Frontier Brainpower &amp; Future Industries (PMU-B / บพค.)</div>
+      <div class="ucard-stats">
+        <div><b>240</b><span>โครงการ</span></div>
+        <div><b>1,200</b><span>งบ (ลบ.)</span></div>
+        <div><b>71%</b><span>ก้าวหน้า</span></div>
+      </div>
+      <div class="bar"><div class="bar-f" style="width:71%;background:#60A5FA"></div><div class="bar-t" style="left:80%"></div></div>
+      <div class="ucard-foot">เป้าไตรมาส 80% · <a href="#pmub">ดูรายละเอียด →</a></div>
+    </div><div class="ucard" style="--c:#A78BFA">
+      <div class="ucard-top"><span class="ucard-ic">🔧</span><span class="ucard-no">หน่วยที่ 4</span></div>
+      <div class="ucard-name">หน่วยนำเทคโนโลยีที่เหมาะสมไปใช้ประโยชน์</div>
+      <div class="ucard-en">Appropriate Technology Utilization</div>
+      <div class="ucard-stats">
+        <div><b>—</b><span>โครงการ</span></div>
+        <div><b>—</b><span>งบ (ลบ.)</span></div>
+        <div><b>40%</b><span>ก้าวหน้า</span></div>
+      </div>
+      <div class="bar"><div class="bar-f" style="width:40%;background:#A78BFA"></div><div class="bar-t" style="left:80%"></div></div>
+      <div class="ucard-foot">เป้าไตรมาส 80% · <a href="#pmuat">ดูรายละเอียด →</a></div>
+    </div></div>
+    </section>
+
+    <section id="latest">
+      <div class="sec-h"><h2>โครงการเด่นล่าสุด</h2><div class="ln"></div><span class="bdg">ครบทุกหน่วย</span></div>
+      <div class="tw"><table><thead><tr><th>โครงการ / กิจกรรม</th><th>หน่วย</th><th>ด้าน</th><th>งบ (M)</th><th>ความก้าวหน้า</th><th>สถานะ</th></tr></thead><tbody><tr><td>รถไฟฟ้ารางเบา คมนาคมพลังงานสะอาด</td><td><span class="chip" style="--c:#2DD4BF">บพข.</span></td><td>พลังงานสะอาด</td><td>2.4</td><td><div class="mini-bar"><div style="width:70%;background:#2DD4BF"></div></div><span>70%</span></td><td><span class="stt st-prog">ดำเนินการ</span></td></tr><tr><td>Smart Station สถานีอัดประจุยานยนต์ไฟฟ้าอัจฉริยะ</td><td><span class="chip" style="--c:#2DD4BF">บพข.</span></td><td>EV Infra</td><td>1.8</td><td><div class="mini-bar"><div style="width:85%;background:#2DD4BF"></div></div><span>85%</span></td><td><span class="stt st-prog">ดำเนินการ</span></td></tr><tr><td>ระบบข้อมูลครัวเรือนยากจนระดับจังหวัด (PPPConnext)</td><td><span class="chip" style="--c:#E0A82E">บพท.</span></td><td>ขจัดความจน</td><td>—</td><td><div class="mini-bar"><div style="width:90%;background:#E0A82E"></div></div><span>90%</span></td><td><span class="stt st-prog">ดำเนินการ</span></td></tr><tr><td>แพลตฟอร์ม Local Enterprises บนฐานทรัพยากรพื้นถิ่น</td><td><span class="chip" style="--c:#E0A82E">บพท.</span></td><td>เศรษฐกิจฐานราก</td><td>—</td><td><div class="mini-bar"><div style="width:78%;background:#E0A82E"></div></div><span>78%</span></td><td><span class="stt st-prog">ดำเนินการ</span></td></tr><tr><td>High Skill Creative Workforce 2569</td><td><span class="chip" style="--c:#60A5FA">บพค.</span></td><td>กำลังคน</td><td>—</td><td><div class="mini-bar"><div style="width:68%;background:#60A5FA"></div></div><span>68%</span></td><td><span class="stt st-prog">ดำเนินการ</span></td></tr><tr><td>ความร่วมมือ CSIRO ออสเตรเลีย (AgriFood Systems)</td><td><span class="chip" style="--c:#60A5FA">บพค.</span></td><td>ขั้นแนวหน้า</td><td>—</td><td><div class="mini-bar"><div style="width:45%;background:#60A5FA"></div></div><span>45%</span></td><td><span class="stt st-prog">ดำเนินการ</span></td></tr><tr><td>จัดตั้งคลังเทคโนโลยีที่เหมาะสมแห่งชาติ</td><td><span class="chip" style="--c:#A78BFA">หน่วยตั้งใหม่ภายใต้ รวพ.</span></td><td>คลังเทคโนโลยี</td><td>—</td><td><div class="mini-bar"><div style="width:35%;background:#A78BFA"></div></div><span>35%</span></td><td><span class="stt st-plan">วางแผน</span></td></tr><tr><td>โปรแกรมถ่ายทอดเทคโนโลยีสู่วิสาหกิจชุมชน</td><td><span class="chip" style="--c:#A78BFA">หน่วยตั้งใหม่ภายใต้ รวพ.</span></td><td>ถ่ายทอด</td><td>—</td><td><div class="mini-bar"><div style="width:45%;background:#A78BFA"></div></div><span>45%</span></td><td><span class="stt st-plan">วางแผน</span></td></tr></tbody></table></div>
+    </section>
+
+    <section id="services">
+      <div class="sec-h"><h2>ยุทธศาสตร์และแผนงานหลัก</h2><div class="ln"></div><span class="bdg">ทุกหน่วยทุน</span></div>
+      <div class="svcs"><div class="svc" style="--c:#2DD4BF"><div class="svc-ic">🚀</div><div class="svc-tx">แผนงานพัฒนาและส่งเสริมธุรกิจฐานนวัตกรรม (IDEs) — ide.pmuc.or.th</div><div class="svc-tag">หน่วยที่ 1</div></div><div class="svc" style="--c:#2DD4BF"><div class="svc-ic">🚀</div><div class="svc-tx">Functional Ingredient / อาหารมูลค่าสูงและอาหารสุขภาพ</div><div class="svc-tag">หน่วยที่ 1</div></div><div class="svc" style="--c:#2DD4BF"><div class="svc-ic">🚀</div><div class="svc-tx">Digital Platform / แพลตฟอร์มดิจิทัล</div><div class="svc-tag">หน่วยที่ 1</div></div><div class="svc" style="--c:#2DD4BF"><div class="svc-ic">🚀</div><div class="svc-tx">พลังงาน เคมี และวัสดุชีวภาพ (Energy, Chemicals &amp; Biomaterials)</div><div class="svc-tag">หน่วยที่ 1</div></div><div class="svc" style="--c:#2DD4BF"><div class="svc-ic">🚀</div><div class="svc-tx">การท่องเที่ยวและเศรษฐกิจสร้างสรรค์ (Tourism &amp; Creative Economy)</div><div class="svc-tag">หน่วยที่ 1</div></div><div class="svc" style="--c:#2DD4BF"><div class="svc-ic">🚀</div><div class="svc-tx">สุขภาพและการแพทย์ (Health &amp; Medicine)</div><div class="svc-tag">หน่วยที่ 1</div></div><div class="svc" style="--c:#E0A82E"><div class="svc-ic">🌏</div><div class="svc-tx">งานวิจัยและนวัตกรรมเพื่อขจัดความยากจนแบบเบ็ดเสร็จและแม่นยำ (ฝ่าย 1)</div><div class="svc-tag">หน่วยที่ 2</div></div><div class="svc" style="--c:#E0A82E"><div class="svc-ic">🌏</div><div class="svc-tx">การยกระดับเศรษฐกิจฐานรากด้วยการพัฒนาชุมชนและฐานทุนทางวัฒนธรรม (ฝ่าย 2)</div><div class="svc-tag">หน่วยที่ 2</div></div><div class="svc" style="--c:#E0A82E"><div class="svc-ic">🌏</div><div class="svc-tx">การพัฒนาเมืองน่าอยู่และเมืองแห่งการเรียนรู้ (ฝ่าย 3)</div><div class="svc-tag">หน่วยที่ 2</div></div><div class="svc" style="--c:#E0A82E"><div class="svc-ic">🌏</div><div class="svc-tx">การเสริมพลังเพื่อยกระดับศักยภาพ อปท. และหน่วยงานรัฐในพื้นที่ (ฝ่าย 4)</div><div class="svc-tag">หน่วยที่ 2</div></div><div class="svc" style="--c:#E0A82E"><div class="svc-ic">🌏</div><div class="svc-tx">ธัชภูมิ (TACIT) — วิทยสถานเพื่อการพัฒนาพื้นที่</div><div class="svc-tag">หน่วยที่ 2</div></div><div class="svc" style="--c:#60A5FA"><div class="svc-ic">🧠</div><div class="svc-tx">High Skill Creative Workforce — พัฒนากำลังคนทักษะสูง</div><div class="svc-tag">หน่วยที่ 3</div></div><div class="svc" style="--c:#60A5FA"><div class="svc-ic">🧠</div><div class="svc-tx">ทุนวิจัยขั้นแนวหน้า (Frontier Research) และโครงสร้างพื้นฐาน วทน.</div><div class="svc-tag">หน่วยที่ 3</div></div><div class="svc" style="--c:#60A5FA"><div class="svc-ic">🧠</div><div class="svc-tx">JST Joint Call — ความร่วมมือวิจัยระหว่างประเทศ</div><div class="svc-tag">หน่วยที่ 3</div></div><div class="svc" style="--c:#60A5FA"><div class="svc-ic">🧠</div><div class="svc-tx">ธัชวิทย์ (TAS) และ Brainpower Congress</div><div class="svc-tag">หน่วยที่ 3</div></div><div class="svc" style="--c:#60A5FA"><div class="svc-ic">🧠</div><div class="svc-tx">หลักสูตรพัฒนาทักษะขั้นสูง (Academy) และ TRIUP Act</div><div class="svc-tag">หน่วยที่ 3</div></div><div class="svc" style="--c:#A78BFA"><div class="svc-ic">🔧</div><div class="svc-tx">คลังเทคโนโลยีที่เหมาะสม (Appropriate Technology Repository)</div><div class="svc-tag">หน่วยที่ 4</div></div><div class="svc" style="--c:#A78BFA"><div class="svc-ic">🔧</div><div class="svc-tx">ถ่ายทอดเทคโนโลยีสู่เกษตรกรและวิสาหกิจชุมชน</div><div class="svc-tag">หน่วยที่ 4</div></div><div class="svc" style="--c:#A78BFA"><div class="svc-ic">🔧</div><div class="svc-tx">เพิ่มผลิตภาพและรายได้ฐานราก</div><div class="svc-tag">หน่วยที่ 4</div></div><div class="svc" style="--c:#A78BFA"><div class="svc-ic">🔧</div><div class="svc-tx">เชื่อมต่อผลงานหน่วยพื้นที่ (บพท.) สู่การใช้จริง</div><div class="svc-tag">หน่วยที่ 4</div></div></div>
+    </section>
+
+    <section id="progress">
+      <div class="sec-h"><h2>ความก้าวหน้าเปรียบเทียบ</h2><div class="ln"></div><span class="bdg">เป้าไตรมาส 80%</span></div>
+      <div class="pbs"><div class="pb"><div class="pb-l">🚀 หน่วยเพิ่มความสามารถการแข่งขัน</div><div class="pb-track"><div class="pb-f" style="width:76%;background:#2DD4BF"></div></div><div class="pb-v">76%</div></div><div class="pb"><div class="pb-l">🌏 หน่วยพัฒนาพื้นที่</div><div class="pb-track"><div class="pb-f" style="width:82%;background:#E0A82E"></div></div><div class="pb-v">82%</div></div><div class="pb"><div class="pb-l">🧠 หน่วยเทคโนโลยีเพื่ออุตสาหกรรมแห่งอนาคต</div><div class="pb-track"><div class="pb-f" style="width:71%;background:#60A5FA"></div></div><div class="pb-v">71%</div></div><div class="pb"><div class="pb-l">🔧 หน่วยนำเทคโนโลยีที่เหมาะสมไปใช้ประโยชน์</div><div class="pb-track"><div class="pb-f" style="width:40%;background:#A78BFA"></div></div><div class="pb-v">40%</div></div><div class="pb"><div class="pb-l">🏛️ สำนักอำนวยการ (Shared Services)</div><div class="pb-track"><div class="pb-f" style="width:88%;background:#94a3b8"></div></div><div class="pb-v">88%</div></div></div>
+    </section>
+
+    <section id="activity">
+      <div class="sec-h"><h2>กิจกรรมล่าสุด</h2><div class="ln"></div><span class="bdg">Latest Activities</span></div>
+      <div class="acts"><div class="act"><div class="act-dot"></div><div class="act-body"><div class="act-t">บพท. รวพ. ชูนวัตกรรมแก้จน-ยกระดับเศรษฐกิจฐานราก ร่วมประชาพิจารณ์ร่างแผน ววน. ใหม่</div><div class="act-m">หน่วยพื้นที่ · 29 มิ.ย. 2569</div></div><div class="act-s">ล่าสุด</div></div><div class="act"><div class="act-dot"></div><div class="act-body"><div class="act-t">Thailand Research Expo 2026 — บพท. โชว์นวัตกรรมเมือง 4 สี (รมว.อว. เปิดงาน)</div><div class="act-m">หน่วยพื้นที่ · 23 มิ.ย. 2569</div></div><div class="act-s">เสร็จ</div></div><div class="act"><div class="act-dot"></div><div class="act-body"><div class="act-t">บพค. ร่วม TBRN2026 มอบประกาศนียบัตรนักวิจัยจีโนมิกส์และชีวสารสนเทศ</div><div class="act-m">หน่วยกำลังคน · มิ.ย. 2569</div></div><div class="act-s">เสร็จ</div></div><div class="act"><div class="act-dot"></div><div class="act-body"><div class="act-t">บพค. เดินหน้าร่วม CSIRO ออสเตรเลีย สาขา AgriFood Systems</div><div class="act-m">หน่วยกำลังคน · มิ.ย. 2569</div></div><div class="act-s">45%</div></div><div class="act"><div class="act-dot"></div><div class="act-body"><div class="act-t">บพข. หนุนอุตสาหกรรมอาหารเพิ่ม Food Safety ยกขีดแข่งขัน</div><div class="act-m">หน่วยแข่งขัน · ม.ค. 2569</div></div><div class="act-s">ดำเนินการ</div></div><div class="act"><div class="act-dot"></div><div class="act-body"><div class="act-t">บพท. จับมือ สช. ชู iHealthCare 2.0 ระบบสุขภาพดิจิทัลพื้นที่ห่างไกล</div><div class="act-m">หน่วยพื้นที่ · 17 มิ.ย. 2569</div></div><div class="act-s">เสร็จ</div></div></div>
+    </section>
+
+    <div class="sec-h"><h2>รายละเอียดรายหน่วยงาน</h2><div class="ln"></div><span class="bdg">Deep Dive</span></div>
+    <section class="unit-sec" id="pmuc" style="--c:#2DD4BF">
+      <div class="unit-head">
+        <span class="unit-ic">🚀</span>
+        <div><div class="unit-title">หน่วยเพิ่มความสามารถการแข่งขัน</div><div class="unit-en">Competitiveness Enhancement (PMU-C / บพข.) · <b>บพข. · PMUC</b></div></div>
+        <div class="unit-prog"><span>76%</span>ก้าวหน้า</div>
+      </div>
+      <p class="unit-mission">ยกระดับผู้ประกอบการ เร่งนำผลงานวิจัยและนวัตกรรมไปสร้างผลิตภัณฑ์และบริการมูลค่าสูงสู่เชิงพาณิชย์ เพื่อเพิ่มความสามารถแข่งขันของประเทศ พัฒนาเศรษฐกิจสร้างคุณค่า และสังคมคาร์บอนต่ำอย่างยั่งยืน</p>
+      <div class="unit-grid">
+        <div class="unit-strat"><h4>ยุทธศาสตร์ / แผนงานหลัก</h4><ul><li>แผนงานพัฒนาและส่งเสริมธุรกิจฐานนวัตกรรม (IDEs) — ide.pmuc.or.th</li><li>Functional Ingredient / อาหารมูลค่าสูงและอาหารสุขภาพ</li><li>Digital Platform / แพลตฟอร์มดิจิทัล</li><li>พลังงาน เคมี และวัสดุชีวภาพ (Energy, Chemicals &amp; Biomaterials)</li><li>การท่องเที่ยวและเศรษฐกิจสร้างสรรค์ (Tourism &amp; Creative Economy)</li><li>สุขภาพและการแพทย์ (Health &amp; Medicine)</li></ul></div>
+        <div class="unit-tbl"><h4>โครงการ / ผลงานเด่น</h4><div class="tw"><table><thead><tr><th>โครงการ</th><th>ด้าน</th><th>งบ(M)</th><th>ก้าวหน้า</th><th>สถานะ</th></tr></thead><tbody><tr><td>รถไฟฟ้ารางเบา คมนาคมพลังงานสะอาด</td><td>พลังงานสะอาด</td><td>2.4</td><td><div class="mini-bar"><div style="width:70%;background:#2DD4BF"></div></div><span>70%</span></td><td><span class="stt st-prog">ดำเนินการ</span></td></tr><tr><td>Smart Station สถานีอัดประจุยานยนต์ไฟฟ้าอัจฉริยะ</td><td>EV Infra</td><td>1.8</td><td><div class="mini-bar"><div style="width:85%;background:#2DD4BF"></div></div><span>85%</span></td><td><span class="stt st-prog">ดำเนินการ</span></td></tr><tr><td>โดรนอัจฉริยะ วิศวกรรมเพื่อเกษตรแม่นยำ</td><td>AgriTech</td><td>1.2</td><td><div class="mini-bar"><div style="width:100%;background:#2DD4BF"></div></div><span>100%</span></td><td><span class="stt st-done">เสร็จสิ้น</span></td></tr><tr><td>นวัตกรรมแบตเตอรี่สังกะสีไอออน</td><td>วัสดุพลังงาน</td><td>1.5</td><td><div class="mini-bar"><div style="width:60%;background:#2DD4BF"></div></div><span>60%</span></td><td><span class="stt st-prog">ดำเนินการ</span></td></tr><tr><td>Entrepreneurial University (ร่วม U. of Strathclyde)</td><td>Ecosystem</td><td>0.9</td><td><div class="mini-bar"><div style="width:55%;background:#2DD4BF"></div></div><span>55%</span></td><td><span class="stt st-prog">ดำเนินการ</span></td></tr></tbody></table></div></div>
+      </div>
+    </section><section class="unit-sec" id="pmua" style="--c:#E0A82E">
+      <div class="unit-head">
+        <span class="unit-ic">🌏</span>
+        <div><div class="unit-title">หน่วยพัฒนาพื้นที่</div><div class="unit-en">Area-Based Development (PMU-A / บพท.) · <b>บพท. · PMUA</b></div></div>
+        <div class="unit-prog"><span>82%</span>ก้าวหน้า</div>
+      </div>
+      <p class="unit-mission">Catalyst for Change — สร้างการเปลี่ยนแปลงในพื้นที่ผ่านการสนับสนุนทุนวิจัยและนวัตกรรม ด้วยหัวใจ ข้อมูล–กลไก–กระบวนการ เพื่อสร้าง Change Agent และยกระดับขีดความสามารถการจัดการตนเองของคนในพื้นที่</p>
+      <div class="unit-grid">
+        <div class="unit-strat"><h4>ยุทธศาสตร์ / แผนงานหลัก</h4><ul><li>งานวิจัยและนวัตกรรมเพื่อขจัดความยากจนแบบเบ็ดเสร็จและแม่นยำ (ฝ่าย 1)</li><li>การยกระดับเศรษฐกิจฐานรากด้วยการพัฒนาชุมชนและฐานทุนทางวัฒนธรรม (ฝ่าย 2)</li><li>การพัฒนาเมืองน่าอยู่และเมืองแห่งการเรียนรู้ (ฝ่าย 3)</li><li>การเสริมพลังเพื่อยกระดับศักยภาพ อปท. และหน่วยงานรัฐในพื้นที่ (ฝ่าย 4)</li><li>ธัชภูมิ (TACIT) — วิทยสถานเพื่อการพัฒนาพื้นที่</li></ul></div>
+        <div class="unit-tbl"><h4>โครงการ / ผลงานเด่น</h4><div class="tw"><table><thead><tr><th>โครงการ</th><th>ด้าน</th><th>งบ(M)</th><th>ก้าวหน้า</th><th>สถานะ</th></tr></thead><tbody><tr><td>ระบบข้อมูลครัวเรือนยากจนระดับจังหวัด (PPPConnext)</td><td>ขจัดความจน</td><td>—</td><td><div class="mini-bar"><div style="width:90%;background:#E0A82E"></div></div><span>90%</span></td><td><span class="stt st-prog">ดำเนินการ</span></td></tr><tr><td>แพลตฟอร์ม Local Enterprises บนฐานทรัพยากรพื้นถิ่น</td><td>เศรษฐกิจฐานราก</td><td>—</td><td><div class="mini-bar"><div style="width:78%;background:#E0A82E"></div></div><span>78%</span></td><td><span class="stt st-prog">ดำเนินการ</span></td></tr><tr><td>เมืองน่าอยู่ชาญฉลาด (CIAP) / นวัตกรรมเมือง 4 สี</td><td>เมืองน่าอยู่</td><td>—</td><td><div class="mini-bar"><div style="width:65%;background:#E0A82E"></div></div><span>65%</span></td><td><span class="stt st-prog">ดำเนินการ</span></td></tr><tr><td>iHealthCare 2.0 ระบบสุขภาพดิจิทัล (อบจ. ลำปาง/ลำพูน/กระบี่)</td><td>สุขภาวะพื้นที่</td><td>—</td><td><div class="mini-bar"><div style="width:100%;background:#E0A82E"></div></div><span>100%</span></td><td><span class="stt st-done">เสร็จสิ้น</span></td></tr><tr><td>แพลตฟอร์มขยายผลเทคโนโลยีที่เหมาะสม (Appropriate Tech)</td><td>AT ยกรายได้</td><td>—</td><td><div class="mini-bar"><div style="width:60%;background:#E0A82E"></div></div><span>60%</span></td><td><span class="stt st-prog">ดำเนินการ</span></td></tr></tbody></table></div></div>
+      </div>
+    </section><section class="unit-sec" id="pmub" style="--c:#60A5FA">
+      <div class="unit-head">
+        <span class="unit-ic">🧠</span>
+        <div><div class="unit-title">หน่วยเทคโนโลยีเพื่ออุตสาหกรรมแห่งอนาคต</div><div class="unit-en">Frontier Brainpower &amp; Future Industries (PMU-B / บพค.) · <b>บพค. · PMU-B</b></div></div>
+        <div class="unit-prog"><span>71%</span>ก้าวหน้า</div>
+      </div>
+      <p class="unit-mission">จัดสรรทุนในสาขาที่จำเป็นต่อการพัฒนาประเทศตามนโยบายและยุทธศาสตร์ อววน. รวมถึงทุนอุดมศึกษา วิจัยและนวัตกรรม และทุนพัฒนาโครงสร้างพื้นฐานด้านวิทยาศาสตร์และเทคโนโลยี พัฒนากำลังคนขั้นแนวหน้า</p>
+      <div class="unit-grid">
+        <div class="unit-strat"><h4>ยุทธศาสตร์ / แผนงานหลัก</h4><ul><li>High Skill Creative Workforce — พัฒนากำลังคนทักษะสูง</li><li>ทุนวิจัยขั้นแนวหน้า (Frontier Research) และโครงสร้างพื้นฐาน วทน.</li><li>JST Joint Call — ความร่วมมือวิจัยระหว่างประเทศ</li><li>ธัชวิทย์ (TAS) และ Brainpower Congress</li><li>หลักสูตรพัฒนาทักษะขั้นสูง (Academy) และ TRIUP Act</li></ul></div>
+        <div class="unit-tbl"><h4>โครงการ / ผลงานเด่น</h4><div class="tw"><table><thead><tr><th>โครงการ</th><th>ด้าน</th><th>งบ(M)</th><th>ก้าวหน้า</th><th>สถานะ</th></tr></thead><tbody><tr><td>High Skill Creative Workforce 2569</td><td>กำลังคน</td><td>—</td><td><div class="mini-bar"><div style="width:68%;background:#60A5FA"></div></div><span>68%</span></td><td><span class="stt st-prog">ดำเนินการ</span></td></tr><tr><td>ความร่วมมือ CSIRO ออสเตรเลีย (AgriFood Systems)</td><td>ขั้นแนวหน้า</td><td>—</td><td><div class="mini-bar"><div style="width:45%;background:#60A5FA"></div></div><span>45%</span></td><td><span class="stt st-prog">ดำเนินการ</span></td></tr><tr><td>นักวิจัยจีโนมิกส์และชีวสารสนเทศ (TBRN2026)</td><td>กำลังคนขั้นสูง</td><td>—</td><td><div class="mini-bar"><div style="width:100%;background:#60A5FA"></div></div><span>100%</span></td><td><span class="stt st-done">เสร็จสิ้น</span></td></tr><tr><td>JST Joint Call 2570</td><td>ความร่วมมือ ตปท.</td><td>—</td><td><div class="mini-bar"><div style="width:30%;background:#60A5FA"></div></div><span>30%</span></td><td><span class="stt st-plan">วางแผน</span></td></tr><tr><td>ระบบ TRIUP Act (ใช้ประโยชน์ผลงานวิจัย)</td><td>โครงสร้างพื้นฐาน</td><td>—</td><td><div class="mini-bar"><div style="width:85%;background:#60A5FA"></div></div><span>85%</span></td><td><span class="stt st-prog">ดำเนินการ</span></td></tr></tbody></table></div></div>
+      </div>
+    </section><section class="unit-sec" id="pmuat" style="--c:#A78BFA">
+      <div class="unit-head">
+        <span class="unit-ic">🔧</span>
+        <div><div class="unit-title">หน่วยนำเทคโนโลยีที่เหมาะสมไปใช้ประโยชน์</div><div class="unit-en">Appropriate Technology Utilization · <b>หน่วยตั้งใหม่ภายใต้ รวพ.</b></div></div>
+        <div class="unit-prog"><span>40%</span>ก้าวหน้า</div>
+      </div>
+      <p class="unit-mission">เพิ่มผลิตภาพและรายได้ผ่านการถ่ายทอดเทคโนโลยีที่เหมาะสมสู่เกษตรกร วิสาหกิจชุมชน และผู้ประกอบการฐานราก พร้อมจัดตั้งคลังเทคโนโลยีที่เหมาะสมของประเทศ</p>
+      <div class="unit-grid">
+        <div class="unit-strat"><h4>ยุทธศาสตร์ / แผนงานหลัก</h4><ul><li>คลังเทคโนโลยีที่เหมาะสม (Appropriate Technology Repository)</li><li>ถ่ายทอดเทคโนโลยีสู่เกษตรกรและวิสาหกิจชุมชน</li><li>เพิ่มผลิตภาพและรายได้ฐานราก</li><li>เชื่อมต่อผลงานหน่วยพื้นที่ (บพท.) สู่การใช้จริง</li></ul></div>
+        <div class="unit-tbl"><h4>โครงการ / ผลงานเด่น</h4><div class="tw"><table><thead><tr><th>โครงการ</th><th>ด้าน</th><th>งบ(M)</th><th>ก้าวหน้า</th><th>สถานะ</th></tr></thead><tbody><tr><td>จัดตั้งคลังเทคโนโลยีที่เหมาะสมแห่งชาติ</td><td>คลังเทคโนโลยี</td><td>—</td><td><div class="mini-bar"><div style="width:35%;background:#A78BFA"></div></div><span>35%</span></td><td><span class="stt st-plan">วางแผน</span></td></tr><tr><td>โปรแกรมถ่ายทอดเทคโนโลยีสู่วิสาหกิจชุมชน</td><td>ถ่ายทอด</td><td>—</td><td><div class="mini-bar"><div style="width:45%;background:#A78BFA"></div></div><span>45%</span></td><td><span class="stt st-plan">วางแผน</span></td></tr></tbody></table></div></div>
+      </div>
+    </section>
+
+    <section id="directorate">
+      <div class="sec-h"><h2>🏛️ สำนักอำนวยการ (Shared Services)</h2><div class="ln"></div><span class="bdg">88% ก้าวหน้า</span></div>
+      <div class="dcs"><div class="dc"><div class="dc-n">🎯 แผนกลยุทธ์องค์กร</div><div class="dc-bar"><div style="width:90%"></div></div><div class="dc-v">90%</div></div><div class="dc"><div class="dc-n">⚙️ บริหารและกำกับหน่วยทุน</div><div class="dc-bar"><div style="width:85%"></div></div><div class="dc-v">85%</div></div><div class="dc"><div class="dc-n">📣 สื่อสารองค์กร</div><div class="dc-bar"><div style="width:92%"></div></div><div class="dc-v">92%</div></div><div class="dc"><div class="dc-n">📋 การเงิน/พัสดุ/บุคคล</div><div class="dc-bar"><div style="width:80%"></div></div><div class="dc-v">80%</div></div><div class="dc"><div class="dc-n">🗂️ ธรรมาภิบาล/ความเสี่ยง/IT</div><div class="dc-bar"><div style="width:95%"></div></div><div class="dc-v">95%</div></div></div>
+    </section>
+
+    <section id="summary">
+      <div class="sec-h"><h2>สรุปภาพรวมทุกหน่วย</h2><div class="ln"></div><span class="bdg">Consolidated</span></div>
+      <div class="tw"><table><thead><tr><th>หน่วยบริหารจัดการทุน</th><th>ที่มา</th><th>โครงการ</th><th>งบ (ลบ.)</th><th>ความก้าวหน้า</th><th>ผลประเมิน</th></tr></thead><tbody><tr><td>หน่วยที่ 1 — เพิ่มความสามารถการแข่งขัน</td><td>บพข./PMUC</td><td>420</td><td>1,600</td><td>76%</td><td>ดี</td></tr><tr><td>หน่วยที่ 2 — พัฒนาพื้นที่</td><td>บพท./PMUA</td><td>654</td><td>3,766</td><td>82%</td><td>ดีเยี่ยม</td></tr><tr><td>หน่วยที่ 3 — เทคโนโลยีเพื่ออุตสาหกรรมอนาคต</td><td>บพค./PMU-B</td><td>240</td><td>1,200</td><td>71%</td><td>ต้องติดตาม</td></tr><tr><td>หน่วยที่ 4 — เทคโนโลยีที่เหมาะสม</td><td>ตั้งใหม่</td><td>—</td><td>—</td><td>40%</td><td>เริ่มต้น</td></tr><tr><td>สำนักอำนวยการ</td><td>Shared Services</td><td>—</td><td>—</td><td>88%</td><td>ดีเยี่ยม</td></tr></tbody></table></div>
+    </section>
+
+    <section id="framework">
+      <div class="sec-h"><h2>3 กลยุทธ์ขับเคลื่อน รวพ. 2569–2572</h2><div class="ln"></div><span class="bdg">Strategic Framework</span></div>
+      <p style="color:var(--tx2);font-size:13px;margin-bottom:16px">บูรณาการห่วงโซ่คุณค่า · ยกระดับกลไกยุทธศาสตร์ · กำกับดูแลแบบร่วมมือ</p>
+      <div class="pillars"><div class="pillar" style="--c:#2DD4BF">
+      <div class="pillar-no">1</div>
+      <div class="pillar-title">บูรณาการห่วงโซ่คุณค่าการวิจัย (Value Chain Integration)</div>
+      <div class="pillar-obj">เชื่อม Result Chain และ Value Chain ข้าม 4 หน่วยทุน เปลี่ยนจาก Silos สู่ Co-creation Power ให้เกิดผลสัมฤทธิ์เชิงระบบ</div>
+      <div class="pillar-kr"><span>Key Results</span><ul><li>เกิดกรอบบูรณาการงานวิจัย-นวัตกรรมข้ามหน่วยทุนระดับประเทศ</li><li>งานวิจัยถูกนำไปใช้เชิงพาณิชย์และเชิงนโยบายเพิ่มขึ้นอย่างมีนัยสำคัญ</li><li>รวพ. เป็น System Integrator ระหว่าง ววน. กับภาคผลิต-พื้นที่</li></ul></div>
+    </div><div class="pillar" style="--c:#E0A82E">
+      <div class="pillar-no">2</div>
+      <div class="pillar-title">ยกระดับกลไกเชิงยุทธศาสตร์ (Strategic Mechanisms)</div>
+      <div class="pillar-obj">สร้างกลไกนโยบาย-เศรษฐกิจให้นวัตกรรมขยายผลได้จริง ดึงการลงทุนภาคเอกชน และเพิ่มขีดแข่งขันระดับสากล</div>
+      <div class="pillar-kr"><span>Key Results</span><ul><li>กลไกจูงใจการลงทุนภาคเอกชนใน R&amp;D (เป้าสมทบ 20%)</li><li>SMEs/ผู้ประกอบการเข้าถึงเทคโนโลยีและนวัตกรรมมากขึ้น</li><li>เพิ่มขีดแข่งขันอุตสาหกรรมไทยในเวทีโลก</li></ul></div>
+    </div><div class="pillar" style="--c:#60A5FA">
+      <div class="pillar-no">3</div>
+      <div class="pillar-title">กำกับดูแลแบบร่วมมือ (Collaborative Governance)</div>
+      <div class="pillar-obj">สร้างระบบความร่วมมือบูรณาการรัฐ-เอกชน-สถาบันการศึกษา-สังคม ลดความซ้ำซ้อน ใช้ทรัพยากร ววน. อย่างมีประสิทธิภาพ</div>
+      <div class="pillar-kr"><span>Key Results</span><ul><li>กลไกความร่วมมือหลายภาคส่วนที่ทำงานได้จริง ไม่ซ้ำซ้อน</li><li>แยกบทบาทชัดจาก วช./สวก./สวรส./สนช./ศลช.</li><li>สร้างผลกระทบเชิงเศรษฐกิจ สังคม และสิ่งแวดล้อมระยะยาว</li></ul></div>
+    </div></div>
+      <h3 style="font-family:'Chakra Petch';font-size:15px;margin:8px 0 12px">ตารางเป้าหมายและ KPI รายปี (ปีที่ 1–4)</h3>
+      <div class="tw"><table><thead><tr><th>รหัส</th><th>แผนงานหลัก / ตัวชี้วัด</th><th>หน่วย</th><th>เป้ารวม</th><th>ปี 1</th><th>ปี 2</th><th>ปี 3</th><th>ปี 4</th></tr></thead><tbody><tr><td class="kc">G1</td><td>% โครงการที่ถูกนำไปใช้ประโยชน์</td><td>ร้อยละ</td><td>50</td><td>20</td><td>30</td><td>40</td><td>50</td></tr><tr><td class="kc">G1</td><td>พื้นที่/ตำบลที่ได้ประโยชน์</td><td>ตำบล</td><td>1,200</td><td>800</td><td>1,000</td><td>1,100</td><td>1,200</td></tr><tr><td class="kc">G2</td><td>นักวิจัย/กำลังคนขั้นสูงที่พัฒนา</td><td>คน</td><td>—</td><td>100</td><td>120</td><td>130</td><td>140</td></tr><tr><td class="kc">G2</td><td>ความร่วมมือสถาบันวิจัยชั้นนำต่างประเทศ</td><td>แห่ง</td><td>—</td><td>5</td><td>7</td><td>9</td><td>10</td></tr><tr><td class="kc">G3</td><td>% งบที่ภาคเอกชนร่วมลงทุน</td><td>ร้อยละ</td><td>20</td><td>10</td><td>13</td><td>16</td><td>20</td></tr><tr><td class="kc">G3</td><td>โครงการความร่วมมือ PPP รัฐ-เอกชน-สังคม</td><td>โครงการ</td><td>—</td><td>20</td><td>30</td><td>40</td><td>50</td></tr><tr><td class="kc">G4</td><td>% โครงการล่าช้า/ผิดสัญญา (ลด)</td><td>ร้อยละ</td><td>10</td><td>20</td><td>16</td><td>13</td><td>10</td></tr><tr><td class="kc">G4</td><td>ความพึงพอใจผู้รับทุน</td><td>ร้อยละ</td><td>90</td><td>80</td><td>84</td><td>87</td><td>90</td></tr></tbody></table></div>
+    </section>
+
+    <div class="foot">
+      <b>สำนักงานเร่งรัดการวิจัยและนวัตกรรมเพื่อเพิ่มความสามารถการแข่งขันและการพัฒนาพื้นที่ (องค์การมหาชน)</b><br>
+      319 อาคารจัตุรัสจามจุรี ชั้น 14 ถนนพญาไท แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ 10330<br>
+      กระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม (อว.) · จัดทำโดย Watanabe · Executive Dashboard · Version 1.0<br>
+      บูรณาการข้อมูลจาก pmuc.or.th · pmua.or.th · pmu-hr.or.th
+    </div>
+  </div>
+</div>
+
+<script>
+setInterval(()=>{document.getElementById('clock').textContent=new Date().toLocaleTimeString('th-TH')},1000);
+const links=[...document.querySelectorAll('.nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.remove('active'));const a=links.find(l=>l.getAttribute('href')==='#'+en.target.id);if(a)a.classList.add('active');}})},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>obs.observe(s));
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{if(window.innerWidth<=860)document.getElementById('side').classList.remove('open')}));
+</script>
+</body>
+</html>

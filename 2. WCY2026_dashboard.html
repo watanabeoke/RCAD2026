@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMD WCY 2026 — ASEAN+China Competitiveness Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --navy:#0B1426; --panel:#111D33; --panel2:#16233E; --grid:#22314F;
+  --text:#E8EDF6; --muted:#8FA3C4; --gold:#F0B429; --teal:#2DD4BF;
+  --red:#EF5350; --blue:#5B8DEF; --purple:#B784F5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--navy);color:var(--text);font-family:'IBM Plex Sans Thai','Chakra Petch',sans-serif;padding:32px 4vw 60px}
+h1,h2,h3,.hd{font-family:'Chakra Petch',sans-serif}
+header{margin-bottom:28px}
+.kicker{color:var(--gold);letter-spacing:.2em;font-size:.75rem;font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(1.4rem,3vw,2.2rem);margin:.35rem 0 .3rem}
+.sub{color:var(--muted);font-size:.95rem;max-width:900px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:26px 0}
+.card{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--grid);border-radius:14px;padding:18px 20px}
+.card .flag{font-size:1.6rem}
+.card .rk{font-family:'Chakra Petch';font-size:2.3rem;font-weight:700;line-height:1.05}
+.card .nm{font-weight:600;margin-top:2px}
+.card .dl{font-size:.8rem;color:var(--muted);margin-top:6px}
+.up{color:var(--teal)} .new{color:var(--purple)}
+.grid2{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:1050px){.grid2{grid-template-columns:1.35fr 1fr}}
+.panel{background:var(--panel);border:1px solid var(--grid);border-radius:16px;padding:22px 24px}
+.panel h2{font-size:1.05rem;margin-bottom:4px}
+.panel .note{color:var(--muted);font-size:.8rem;margin-bottom:14px}
+.chartbox{position:relative;height:360px}
+table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px}
+th,td{padding:7px 8px;text-align:center;border-bottom:1px solid var(--grid)}
+th{color:var(--muted);font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+td:first-child,th:first-child{text-align:left}
+.hm{display:inline-block;min-width:34px;padding:3px 6px;border-radius:6px;font-weight:700;color:#0B1426}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.tab{background:var(--panel2);border:1px solid var(--grid);color:var(--muted);padding:7px 16px;border-radius:99px;font-family:'Chakra Petch';font-size:.8rem;font-weight:600;cursor:pointer}
+.tab.active{background:var(--gold);color:#0B1426;border-color:var(--gold)}
+.foot{color:var(--muted);font-size:.75rem;margin-top:34px;border-top:1px solid var(--grid);padding-top:14px}
+.pill{display:inline-block;background:var(--panel2);border:1px solid var(--grid);border-radius:8px;padding:4px 10px;margin:3px 4px 0 0;font-size:.75rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">IMD World Competitiveness Yearbook 2026 · 70 Economies</div>
+  <h1>ASEAN + China Competitiveness Dashboard</h1>
+  <div class="sub">Comparative view of Singapore, China, Malaysia, Thailand, and Vietnam — overall rank trends, 20-sub-factor landscape, economic fundamentals, and WEF GCI 2019 innovation cross-reference.</div>
+</header>
+
+<div class="cards" id="cards"></div>
+
+<div class="grid2">
+  <section class="panel">
+    <h2>📈 Concept 1 — Overall Rank Trend 2022–2026</h2>
+    <div class="note">Rank of 70 · lower is better · axis inverted · Vietnam debuts in 2026</div>
+    <div class="chartbox"><canvas id="trend"></canvas></div>
+  </section>
+  <section class="panel">
+    <h2>💠 Concept 3 — Innovation Ecosystem (GCI 2019)</h2>
+    <div class="note">WEF Global Competitiveness Index 4.0 · score 0–100 · rank of 140</div>
+    <div class="chartbox"><canvas id="gci"></canvas></div>
+  </section>
+</div>
+
+<section class="panel" style="margin-top:22px">
+  <h2>🕸 Concept 2 — Competitiveness Landscape 2026 (Radar by Factor)</h2>
+  <div class="note">20 sub-factors, plotted as 70 − rank (larger area = stronger). Toggle countries below.</div>
+  <div class="tabs" id="ctoggles"></div>
+  <div class="chartbox" style="height:460px"><canvas id="radar"></canvas></div>
+</section>
+
+<section class="panel" style="margin-top:22px">
+  <h2>🔥 Sub-factor Rank Matrix</h2>
+  <div class="note">Green = strong (rank near 1) · red = weak (rank near 70)</div>
+  <div style="overflow-x:auto"><table id="hmtable"></table></div>
+</section>
+
+<section class="panel" style="margin-top:22px">
+  <h2>🎯 Challenges 2026 — Shared Themes</h2>
+  <div class="note">AI &amp; digital transformation is named by <b style="color:var(--gold)">all five economies</b></div>
+  <div id="chal"></div>
+</section>
+
+<div class="foot">Source: IMD World Competitiveness Yearbook 2026 one-page country profiles (TMA Thailand, MTI Singapore, Tsinghua CIDP, Malaysia Productivity Corp., Vietnam ISTS) · WEF GCI 4.0 2018 edition · Prepared 2026-07-11</div>
+
+<script>
+const D = {
+ subs:["Domestic Economy","International Trade","International Investment","Employment","Prices","Public Finance","Tax Policy","Institutional Framework","Business Legislation","Societal Framework","Productivity & Efficiency","Labor Market","Finance","Management Practices","Attitudes & Values","Basic Infrastructure","Technological Infrastructure","Scientific Infrastructure","Health & Environment","Education"],
+ c:{
+  "Singapore":{f:"🇸🇬",col:"#F0B429",tr:{2022:3,2023:4,2024:1,2025:2,2026:1},sub:[4,2,4,6,69,5,16,2,4,10,2,4,4,7,3,7,2,14,23,7],gdp:603.9,ppp:163406,gr:5.0},
+  "China":{f:"🇨🇳",col:"#EF5350",tr:{2022:17,2023:21,2024:14,2025:16,2026:12},sub:[3,32,8,27,46,31,23,43,32,35,10,5,19,27,9,9,1,6,32,25],gdp:19498,ppp:29356,gr:5.0},
+  "Malaysia":{f:"🇲🇾",col:"#2DD4BF",tr:{2022:32,2023:27,2024:34,2025:23,2026:15},sub:[11,5,19,10,2,23,13,13,17,36,26,3,21,15,23,12,13,30,47,44],gdp:472.2,ppp:43629,gr:5.2},
+  "Thailand":{f:"🇹🇭",col:"#5B8DEF",tr:{2022:33,2023:30,2024:25,2025:30,2026:26},sub:[38,9,24,4,12,29,7,46,40,39,37,10,31,24,25,20,39,37,56,52],gdp:577.0,ppp:26260,gr:2.4},
+  "Vietnam":{f:"🇻🇳",col:"#B784F5",tr:{2026:27},sub:[16,6,53,11,34,17,24,49,23,37,39,7,41,17,13,29,32,43,64,46],gdp:494.0,ppp:17971,gr:8.0}
+ },
+ gci:{Thailand:{bd:71,bdr:23,ic:42,icr:51},Malaysia:{bd:74,bdr:19,ic:55,icr:30},Indonesia:{bd:69,bdr:30,ic:37,icr:68}},
+ chal:[["AI & digital transformation",1,1,1,1,1],["Green / low-carbon transition",1,1,0,0,1],["Workforce, skills & demographics",1,0,1,1,1],["Geopolitical uncertainty",1,1,0,1,1],["Economic model reinvention",0,1,1,1,0]]
+};
+const names = Object.keys(D.c);
+Chart.defaults.color = "#8FA3C4";
+Chart.defaults.borderColor = "#22314F";
+Chart.defaults.font.family = "'Chakra Petch','IBM Plex Sans Thai',sans-serif";
+
+// cards
+document.getElementById("cards").innerHTML = names.map(n=>{
+  const c=D.c[n], yrs=Object.keys(c.tr), first=c.tr[yrs[0]], last=c.tr[yrs[yrs.length-1]];
+  const d = yrs.length>1 ? (first-last>0?`<span class="up">▲ +${first-last} since 2022</span>`:`▼ ${first-last}`)
+                         : `<span class="new">★ NEW in WCY 2026</span>`;
+  return `<div class="card"><div class="flag">${c.f}</div><div class="rk" style="color:${c.col}">#${last}</div><div class="nm">${n}</div><div class="dl">${d}</div></div>`;
+}).join("");
+
+// trend chart
+new Chart(trend,{type:"line",data:{labels:[2022,2023,2024,2025,2026],
+ datasets:names.map(n=>({label:n,data:[2022,2023,2024,2025,2026].map(y=>D.c[n].tr[y]??null),
+  borderColor:D.c[n].col,backgroundColor:D.c[n].col,tension:.25,borderWidth:3,pointRadius:5,spanGaps:false}))},
+ options:{maintainAspectRatio:false,scales:{y:{reverse:true,min:1,max:36,title:{display:true,text:"Overall rank (of 70)"}}},
+  plugins:{legend:{labels:{color:"#E8EDF6",usePointStyle:true}}}}});
+
+// GCI chart
+new Chart(gci,{type:"bar",data:{labels:Object.keys(D.gci),
+ datasets:[{label:"Business dynamism",data:Object.values(D.gci).map(g=>g.bd),backgroundColor:"#2DD4BF"},
+           {label:"Innovation capability",data:Object.values(D.gci).map(g=>g.ic),backgroundColor:"#F0B429"}]},
+ options:{maintainAspectRatio:false,scales:{y:{min:0,max:90}},
+  plugins:{legend:{labels:{color:"#E8EDF6",usePointStyle:true}},
+   tooltip:{callbacks:{afterLabel:(ctx)=>{const g=Object.values(D.gci)[ctx.dataIndex];return "Rank: #"+(ctx.datasetIndex? g.icr:g.bdr)+" of 140";}}}}}});
+
+// radar with toggles
+let active = {"Singapore":true,"China":false,"Malaysia":true,"Thailand":true,"Vietnam":true};
+const tg = document.getElementById("ctoggles");
+tg.innerHTML = names.map(n=>`<button class="tab ${active[n]?'active':''}" data-n="${n}" style="${active[n]?`background:${D.c[n].col};border-color:${D.c[n].col}`:''}">${D.c[n].f} ${n}</button>`).join("");
+let radarChart;
+function drawRadar(){
+ if(radarChart) radarChart.destroy();
+ radarChart = new Chart(radar,{type:"radar",data:{labels:D.subs,
+  datasets:names.filter(n=>active[n]).map(n=>({label:n,data:D.c[n].sub.map(r=>70-r),
+   borderColor:D.c[n].col,backgroundColor:D.c[n].col+"22",borderWidth:2.5,pointRadius:2.5}))},
+  options:{maintainAspectRatio:false,scales:{r:{min:0,max:70,ticks:{display:false},grid:{color:"#22314F"},angleLines:{color:"#22314F"},pointLabels:{color:"#8FA3C4",font:{size:10}}}},
+   plugins:{legend:{labels:{color:"#E8EDF6",usePointStyle:true}},
+    tooltip:{callbacks:{label:(c)=>` ${c.dataset.label}: rank #${70-c.raw}`}}}}});
+}
+drawRadar();
+tg.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;
+ const n=b.dataset.n;active[n]=!active[n];
+ b.classList.toggle("active",active[n]);
+ b.style.cssText = active[n]?`background:${D.c[n].col};border-color:${D.c[n].col}`:"";
+ drawRadar();});
+
+// heatmap table
+function hmColor(r){const t=Math.min(1,Math.max(0,(r-1)/69));
+ const lerp=(a,b)=>Math.round(a+(b-a)*(t<.5?t*2:0))||0;
+ // green -> gold -> red
+ let c; if(t<.5){const u=t*2;c=[0x16+(0xF0-0x16)*u,0xC7+(0xB4-0xC7)*u,0x9A+(0x29-0x9A)*u];}
+ else {const u=(t-.5)*2;c=[0xF0+(0xEF-0xF0)*u,0xB4+(0x53-0xB4)*u,0x29+(0x50-0x29)*u];}
+ return `rgb(${c.map(Math.round).join(",")})`;}
+const T=document.getElementById("hmtable");
+T.innerHTML = "<tr><th>Sub-factor</th>"+names.map(n=>`<th>${D.c[n].f} ${n}</th>`).join("")+"</tr>" +
+ D.subs.map((s,i)=>`<tr><td>${s}</td>`+names.map(n=>{const r=D.c[n].sub[i];
+  return `<td><span class="hm" style="background:${hmColor(r)}">${r}</span></td>`}).join("")+"</tr>").join("");
+
+// challenges
+document.getElementById("chal").innerHTML = "<table><tr><th>Theme</th>"+names.map(n=>`<th>${D.c[n].f}</th>`).join("")+"</tr>"+
+ D.chal.map(row=>`<tr><td>${row[0]}</td>`+row.slice(1).map(v=>`<td>${v?"✅":"–"}</td>`).join("")+"</tr>").join("")+"</table>";
+</script>
+</body>
+</html>

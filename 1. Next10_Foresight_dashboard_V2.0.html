@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Next10 Exponential Innovation 2026 — Foresight & Future of Thailand</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--navy:#0B1426;--panel:#111D33;--panel2:#16233E;--grid:#22314F;--text:#E8EDF6;
+--muted:#8FA3C4;--gold:#F0B429;--teal:#2DD4BF;--purple:#B784F5;--blue:#5B8DEF;--red:#EF5350}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--navy);color:var(--text);font-family:'IBM Plex Sans Thai',sans-serif;padding:32px 4vw 60px}
+.kicker{color:var(--gold);letter-spacing:.18em;font-size:.72rem;font-weight:700;font-family:'Chakra Petch'}
+h1{font-size:clamp(1.3rem,3vw,2.05rem);margin:.4rem 0 .25rem}
+.sub{color:var(--muted);font-size:.92rem;max-width:980px;line-height:1.65}
+.warn{background:#2A1F0E;border:1px solid var(--gold);border-radius:10px;padding:10px 16px;margin-top:14px;font-size:.83rem;color:var(--gold)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 22px}
+.tab{background:var(--panel2);border:1px solid var(--grid);color:var(--muted);padding:10px 20px;border-radius:99px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit}
+.tab.active{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.page{display:none}.page.active{display:block;animation:f .3s}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.panel{background:var(--panel);border:1px solid var(--grid);border-radius:16px;padding:24px 26px;margin-bottom:20px}
+.panel h2{font-size:1.05rem;margin-bottom:4px}.panel .note{color:var(--muted);font-size:.8rem;margin-bottom:14px}
+.hist{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.ycol{background:var(--panel2);border:1px solid var(--grid);border-radius:12px;padding:14px 16px}
+.ycol h3{font-family:'Chakra Petch';color:var(--gold);font-size:1.15rem}
+.ycol.dup h3{color:var(--red)}
+.ycol ol{margin:10px 0 0 18px}.ycol li{font-size:.78rem;line-height:1.75;color:var(--text)}
+.ycol .dupnote{font-size:.7rem;color:var(--red);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:.83rem}
+th,td{padding:8px 9px;border-bottom:1px solid var(--grid);text-align:center}
+th{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+td:nth-child(2),th:nth-child(2){text-align:left}
+tr.cut td{color:var(--muted);opacity:.6}
+tr.cutline td{border-bottom:2px dashed var(--red)}
+.tot{font-family:'Chakra Petch';font-weight:700;font-size:1rem}
+.chartbox{position:relative;height:420px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.gcard{background:var(--panel);border:1px solid var(--grid);border-radius:16px;overflow:hidden}
+.gcard .hd{padding:16px 20px;color:var(--navy)}
+.gcard .hd h3{font-size:1.2rem}.gcard .hd small{font-size:.78rem;opacity:.85}
+.gcard .bd{padding:14px 20px 18px}
+.titem{display:flex;justify-content:space-between;align-items:center;background:var(--panel2);
+ border-radius:9px;padding:9px 13px;margin-bottom:8px}
+.titem .tn{font-size:.85rem;font-weight:600}
+.titem .tt{font-family:'Chakra Petch';font-weight:700;font-size:1.05rem}
+.play{font-size:.78rem;color:var(--muted);margin-top:10px;line-height:1.7}
+.play b{color:var(--text)}
+.skl{display:grid;grid-template-columns:1fr;gap:10px}
+.srow{display:grid;grid-template-columns:230px 1fr 110px;gap:12px;align-items:center}
+.srow .nm{font-size:.85rem;font-weight:600}
+.srow .nm small{display:block;color:var(--muted);font-weight:400;font-size:.7rem}
+.bar{height:14px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.srow .lv{font-family:'Chakra Petch';font-weight:700;text-align:right}
+.insight{background:linear-gradient(140deg,#14251F,#112031);border:1px solid var(--teal);border-radius:14px;padding:18px 22px;font-size:.92rem;line-height:1.9;margin-top:18px}
+.insight b{color:var(--teal)}
+.foot{color:var(--muted);font-size:.75rem;margin-top:34px;border-top:1px solid var(--grid);padding-top:14px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="kicker">NEXT10 EXPONENTIAL INNOVATION · FORESIGHT EDITION 2026</div>
+<h1>Global Foresight Scoring → Top 10 → Future of Thailand</h1>
+<div class="sub">ต่อยอดซีรีส์ Next10 (2021–2024) ด้วยเกณฑ์ global foresight 5 เกณฑ์ · signal จาก WEF, MIT Technology Review, Gartner, Deloitte 2026 · จัด 3 กลุ่มอนาคตประเทศไทย พร้อม mapping สมรรถนะ Science × Art</div>
+
+<div class="tabs">
+ <button class="tab active" data-p="p1">① Next10 History 2021–2024</button>
+ <button class="tab" data-p="p2">② Foresight Scoring</button>
+ <button class="tab" data-p="p3">③ 3 กลุ่มอนาคตไทย</button>
+ <button class="tab" data-p="p4">④ Competency Science × Art</button>
+</div>
+
+<section class="page active" id="p1"><div class="panel">
+ <h2>🗂 ห้าปีของ Next10 — วิวัฒนาการธีม</h2>
+ <div class="note">Health → Crypto/Metaverse → Deep Tech/Net Zero → AI/Wellness/Soft Power → 2026 Foresight</div>
+ <div class="hist" id="hist"></div></div>
+</section>
+
+<section class="page" id="p2">
+ <div class="panel"><h2>📊 คะแนน 5 เกณฑ์ × 15 เทรนด์ (radar เทียบ Top 5)</h2>
+ <div class="note">Impact · Likelihood · Time-to-Mainstream · Exponential Momentum · Thailand Relevance (1–5)</div>
+ <div class="chartbox"><canvas id="radar"></canvas></div></div>
+ <div class="panel"><h2>🏁 ตารางจัดอันดับ — เส้นตัด Top 10</h2><div style="overflow-x:auto"><table id="ranktbl"></table></div></div>
+</section>
+
+<section class="page" id="p3">
+ <div class="ggrid" id="ggrid"></div>
+</section>
+
+<section class="page" id="p4">
+ <div class="panel"><h2>🎯 แผนที่ Science × Art (ฟอง = Foresight Score)</h2>
+ <div class="chartbox"><canvas id="scatter"></canvas></div></div>
+ <div class="panel"><h2>🇹🇭 ระดับทักษะไทย 8 ด้าน</h2><div class="skl" id="skl"></div>
+ <div class="insight"><b>Insight:</b> ไทยแข็งด้าน <b>Art / Human-touch (8–9/10)</b> — บริการ ดูแล สร้างสรรค์ อาหาร — แต่ Science ระดับกลาง (5–6/10) → กลยุทธ์ชนะคือเลือกเทรนด์ที่ <b>Art เป็นตัวคูณ</b> (Wellness · Care · Soft Power) แล้วใช้ AI สำเร็จรูป (Agentic AI, Thai LLM) อุดช่องว่าง Science แทนการแข่ง deep tech โดยตรง</div></div>
+</section>
+
+<div class="foot">จัดทำ 25 ก.ค. 2026 · V2.0 · ซีรีส์ Next10 Exponential Innovation 2021–2024 (slideshare.net/pantz) · Signal: WEF Top 10 Emerging Tech 2026 · MIT TR 10 Breakthrough 2026 · Gartner Top Strategic Trends 2026 · Deloitte Tech Trends 2026</div>
+
+<script>
+const HIST={
+"2021":["COVID-19 Vaccine","Cyber and Digital Security","Society 5.0","Organs on a Chip","Health Data Space","Digital Twin","Circular Economy","Internet of Behavior","Advance Transportation","Pharmacogenomics"],
+"2022":["Crypto is King","Metaverse","Infodemic","Rural Area in the Future","Ubiquitous Healthcare Services","Virtual Travel","Emotion AI","Living Robots","Starlink and Neuralink","Total Experience"],
+"2023":["Net Zero / Decarbonization","Artificial Sun","Biomolecular Prescreening","Reborn 3D Graphene","Web3.0","xGen Quantum Computing","Human Level AI","6G","Hydrogen Fuel Cell / EV","FIFA World Cup Innovation"],
+"2024":["GPT-4/PaLM 2/Gemini/Olympus","Power-to-X","Lifestyle Medicine Wellness","Taste of things","Digital Pharmacy","Art of Soft Power","The Wellness Pragmatist","Greenwashing","Large Language Models","Agripreneur 3.0"]};
+document.getElementById("hist").innerHTML=Object.entries(HIST).map(([y,items])=>
+ `<div class="ycol"><h3>${y}</h3>
+  <ol>${items.map(i=>`<li>${i}</li>`).join("")}</ol></div>`).join("");
+
+const C=[
+{r:1,n:"Agentic AI & Multiagent Systems",s:[5,5,5,5,5],t:25,g:1,sc:9,ar:5,sel:1},
+{r:2,n:"Longevity & Preventive Medicine",s:[5,5,4,4,5],t:23,g:2,sc:8,ar:4,sel:1},
+{r:3,n:"Creative AI & Soft Power Economy",s:[4,5,5,4,5],t:23,g:3,sc:5,ar:10,sel:1},
+{r:4,n:"Sovereign AI & AI Governance",s:[4,5,4,4,5],t:22,g:1,sc:7,ar:6,sel:1},
+{r:5,n:"AI Wellness & Medical Tourism",s:[4,5,5,3,5],t:22,g:2,sc:6,ar:8,sel:1},
+{r:6,n:"Post-Quantum Security & Digital Provenance",s:[4,5,4,4,4],t:21,g:1,sc:9,ar:3,sel:1},
+{r:7,n:"Next-Gen Energy (sodium-ion, SMR, X-to-grid)",s:[5,4,4,4,4],t:21,g:3,sc:9,ar:2,sel:1},
+{r:8,n:"Silver Economy & Care Tech",s:[4,5,4,3,5],t:21,g:2,sc:6,ar:7,sel:1},
+{r:9,n:"Domain-Specific & Thai LLMs",s:[4,4,4,4,5],t:21,g:1,sc:8,ar:6,sel:1},
+{r:10,n:"Physical AI & Humanoid Robotics",s:[5,4,3,5,3],t:20,g:3,sc:10,ar:3,sel:1},
+{r:11,n:"Future Food & Functional Nutrition",s:[4,4,4,3,5],t:20,g:0,sc:6,ar:8,sel:0},
+{r:12,n:"Personalized Cancer Vaccines",s:[5,4,3,4,3],t:19,g:0,sc:10,ar:2,sel:0},
+{r:13,n:"Climate Adaptation & Water Tech",s:[4,4,3,3,4],t:18,g:0,sc:8,ar:2,sel:0},
+{r:14,n:"Spatial Computing / XR",s:[3,4,3,3,3],t:16,g:0,sc:7,ar:8,sel:0},
+{r:15,n:"Fault-Tolerant Quantum Computing",s:[5,3,2,4,2],t:16,g:0,sc:10,ar:1,sel:0}];
+const GC={1:"#F0B429",2:"#2DD4BF",3:"#B784F5",0:"#3A4A6B"};
+const CRIT=["ผลกระทบ","ความน่าจะเป็น","เร็วสู่กระแสหลัก","โมเมนตัม","เกี่ยวข้องกับไทย"];
+Chart.defaults.color="#8FA3C4";Chart.defaults.borderColor="#22314F";
+Chart.defaults.font.family="'IBM Plex Sans Thai',sans-serif";
+
+new Chart(radar,{type:"radar",data:{labels:CRIT,
+ datasets:C.slice(0,5).map(c=>({label:c.n.split(" & ")[0],data:c.s,
+  borderColor:GC[c.g],backgroundColor:GC[c.g]+"20",borderWidth:2.5,pointRadius:3}))},
+ options:{maintainAspectRatio:false,scales:{r:{min:0,max:5,ticks:{stepSize:1,color:"#8FA3C4",backdropColor:"transparent"},
+  grid:{color:"#22314F"},angleLines:{color:"#22314F"},pointLabels:{color:"#E8EDF6",font:{size:12}}}},
+  plugins:{legend:{labels:{color:"#E8EDF6",usePointStyle:true,font:{size:11}}}}}});
+
+document.getElementById("ranktbl").innerHTML=
+ "<tr><th>#</th><th>เทรนด์</th>"+CRIT.map(c=>`<th>${c}</th>`).join("")+"<th>รวม /25</th></tr>"+
+ C.map((c,i)=>`<tr class="${c.sel?'':'cut'} ${i===9?'cutline':''}">
+  <td>${c.r}</td><td><b>${c.n}</b></td>${c.s.map(v=>`<td>${v}</td>`).join("")}
+  <td class="tot" style="color:${GC[c.g]}">${c.t}${c.sel?"":" ✂"}</td></tr>`).join("");
+
+const G=[
+{no:1,th:"ไทยอัจฉริยะ",en:"Intelligent Thailand",c:"#F0B429",
+ play:"AI Governance Framework แห่งชาติ + <b>Thai LLM</b> + Harness Engineering ภาครัฐ/สาธารณสุข"},
+{no:2,th:"ไทยสุขภาพยั่งยืน",en:"Well-Living Thailand",c:"#2DD4BF",
+ play:"AI early screening (NCD/CLD) + <b>wellness tourism</b> + care economy ส่งออกบริการดูแลแบบไทย"},
+{no:3,th:"ไทยสร้างสรรค์และยั่งยืน",en:"Creative & Sustainable Thailand",c:"#B784F5",
+ play:"Creative AI content + sodium-ion/EV supply chain + <b>Physical AI ใน EEC</b>"}];
+document.getElementById("ggrid").innerHTML=G.map(g=>{
+ const ts=C.filter(c=>c.sel&&c.g===g.no);
+ return `<div class="gcard"><div class="hd" style="background:${g.c}">
+  <h3>กลุ่ม ${g.no} · ${g.th}</h3><small>${g.en}</small></div><div class="bd">
+  ${ts.map(t=>`<div class="titem"><span class="tn">${t.n}</span><span class="tt" style="color:${g.c}">${t.t}</span></div>`).join("")}
+  <div class="play"><b>Thailand Play:</b> ${g.play}</div></div></div>`}).join("");
+
+new Chart(scatter,{type:"bubble",data:{datasets:C.filter(c=>c.sel).map(c=>({
+ label:c.n.split(" & ")[0],data:[{x:c.sc,y:c.ar,r:c.t*0.72}],
+ backgroundColor:GC[c.g]+"CC",borderColor:"#E8EDF6",borderWidth:1.2}))},
+ options:{maintainAspectRatio:false,
+  scales:{x:{min:0,max:11,title:{display:true,text:"Science Competency Required →"},grid:{color:"#22314F"}},
+          y:{min:0,max:11,title:{display:true,text:"Art / Human-Touch Competency Required →"},grid:{color:"#22314F"}}},
+  plugins:{legend:{position:"right",labels:{color:"#E8EDF6",usePointStyle:true,font:{size:10.5}}},
+   tooltip:{callbacks:{label:ctx=>` ${ctx.dataset.label}: Sci ${ctx.raw.x} · Art ${ctx.raw.y} · Score ${(ctx.raw.r/0.72).toFixed(0)}/25`}}}}});
+
+const SK=[["Hospitality & Service Mind","Art",9,"#2DD4BF"],["Culinary & Cultural Craft","Art",9,"#B784F5"],
+["Creative Content & Design","Art",8,"#B784F5"],["Clinical Care Workforce (แพทย์/พยาบาล)","Science+Art",8,"#2DD4BF"],
+["Software & Data Engineering","Science",6,"#F0B429"],["Advanced Manufacturing (EEC)","Science",6,"#B784F5"],
+["Public Policy & Governance","Science+Art",6,"#F0B429"],["Cybersecurity Specialists","Science",5,"#F0B429"]];
+document.getElementById("skl").innerHTML=SK.map(([n,t,l,c])=>`
+ <div class="srow"><div class="nm">${n}<small>${t}</small></div>
+ <div class="bar"><i style="width:${l*10}%;background:${c}"></i></div>
+ <div class="lv" style="color:${c}">${l}/10</div></div>`).join("");
+
+document.querySelector(".tabs").addEventListener("click",e=>{
+ const b=e.target.closest(".tab");if(!b)return;
+ document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ b.classList.add("active");document.getElementById(b.dataset.p).classList.add("active");});
+</script>
+</body>
+</html>
